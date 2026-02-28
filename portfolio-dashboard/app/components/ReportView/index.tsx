@@ -6,6 +6,7 @@ import Breadcrumb from "./Breadcrumb";
 import ReportContent from "./ReportContent";
 import ReportActions from "./ReportActions";
 import LoadingState from "../common/LoadingState";
+import InitiativeView from "../InitiativeView";
 import { getCategoryById } from "@/lib/questions";
 import { reportRegistry } from "../reports";
 
@@ -15,6 +16,7 @@ interface ReportViewProps {
   onBack: () => void;
   onCategoryClick: (categoryId: string) => void;
   onFollowUp: (question: string) => void;
+  onInitiativeClick: (initiativeId: string) => void;
 }
 
 export default function ReportView({
@@ -23,11 +25,23 @@ export default function ReportView({
   onBack,
   onCategoryClick,
   onFollowUp,
+  onInitiativeClick,
 }: ReportViewProps) {
   // Build breadcrumb segments
   const segments = [];
 
-  if (report.type === "custom") {
+  if (report.type === "initiative") {
+    // For initiative view, show the parent report title as a clickable breadcrumb
+    if (report.previousReport) {
+      const prev = report.previousReport;
+      const prevText =
+        prev.questionText.length > 60
+          ? prev.questionText.slice(0, 58) + "..."
+          : prev.questionText;
+      segments.push({ label: prevText, onClick: onBack });
+    }
+    segments.push({ label: report.questionText });
+  } else if (report.type === "custom") {
     segments.push({ label: "Custom Question" });
     segments.push({
       label:
@@ -83,27 +97,42 @@ export default function ReportView({
       </h1>
 
       {/* Meta */}
-      <div className="flex gap-3 text-sm text-gray-500 mb-8">
-        {report.categoryId && (
-          <span>{getCategoryById(report.categoryId)?.short_name}</span>
-        )}
-        {report.categoryId && report.horizon && <span>·</span>}
-        {report.horizon && (
-          <span>
-            {
+      {report.type !== "initiative" && (
+        <div className="flex gap-3 text-sm text-gray-500 mb-8">
+          {report.categoryId && (
+            <span>{getCategoryById(report.categoryId)?.short_name}</span>
+          )}
+          {report.categoryId && report.horizon && <span>·</span>}
+          {report.horizon && (
+            <span>
               {
-                now: "Right Now",
-                "6_month": "6 Months",
-                "12_month": "12 Months",
-                "3_year": "3 Years",
-              }[report.horizon]
-            }
-          </span>
-        )}
-      </div>
+                {
+                  now: "Right Now",
+                  "6_month": "6 Months",
+                  "12_month": "12 Months",
+                  "3_year": "3 Years",
+                }[report.horizon]
+              }
+            </span>
+          )}
+        </div>
+      )}
 
       {/* Content */}
-      {report.type === "canned" && report.questionId ? (
+      {report.type === "initiative" && report.initiativeId ? (
+        <>
+          <div className="mb-8" />
+          <InitiativeView initiativeId={report.initiativeId} />
+          <div className="mt-8">
+            <button
+              onClick={onBack}
+              className="text-sm text-blue-400 hover:text-blue-300 transition-colors"
+            >
+              &larr; {report.previousReport ? "Back to report" : "Back to questions"}
+            </button>
+          </div>
+        </>
+      ) : report.type === "canned" && report.questionId ? (
         (() => {
           const entry = reportRegistry[report.questionId];
           if (!entry) return null;
@@ -111,7 +140,7 @@ export default function ReportView({
           return (
             <>
               <Suspense fallback={<LoadingState />}>
-                <CannedComponent />
+                <CannedComponent onInitiativeClick={onInitiativeClick} />
               </Suspense>
               <ReportActions
                 onFollowUp={onFollowUp}

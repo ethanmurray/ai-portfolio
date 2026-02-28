@@ -14,6 +14,7 @@ import {
   getCategoryById,
 } from "@/lib/questions";
 import { buildExecutiveSummaryPrompt } from "@/lib/prompts";
+import { getInitiativeDetail } from "@/lib/reports/initiative";
 import { reportRegistry } from "./components/reports";
 import QuestionLibrary from "./components/QuestionLibrary";
 import ReportView from "./components/ReportView";
@@ -215,10 +216,33 @@ export default function Home() {
     [activeReport, selectedHorizon, runReport]
   );
 
-  // Handle back to library
+  // Handle initiative drill-down
+  const handleInitiativeClick = useCallback(
+    (initiativeId: string) => {
+      const detail = getInitiativeDetail(initiativeId);
+      if (!detail) return;
+
+      const report: ActiveReport = {
+        type: "initiative",
+        initiativeId,
+        questionText: detail.name,
+        horizon: selectedHorizon,
+        isLoading: false,
+        previousReport: activeReport || undefined,
+      };
+      setActiveReport(report);
+    },
+    [activeReport, selectedHorizon]
+  );
+
+  // Handle back — restore previous report if navigating back from initiative
   const handleBack = useCallback(() => {
-    setActiveReport(null);
-  }, []);
+    if (activeReport?.previousReport) {
+      setActiveReport(activeReport.previousReport);
+    } else {
+      setActiveReport(null);
+    }
+  }, [activeReport]);
 
   // Handle category click from report breadcrumb
   const handleCategoryFromReport = useCallback((categoryId: string) => {
@@ -289,6 +313,7 @@ export default function Home() {
                 onBack={handleBack}
                 onCategoryClick={handleCategoryFromReport}
                 onFollowUp={handleFollowUp}
+                onInitiativeClick={handleInitiativeClick}
               />
             </div>
           </div>

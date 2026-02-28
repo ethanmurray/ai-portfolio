@@ -78,12 +78,17 @@ function ChartTooltip({
   );
 }
 
-export default function Q001Report() {
+interface Q001ReportProps {
+  onInitiativeClick?: (initiativeId: string) => void;
+}
+
+export default function Q001Report({ onInitiativeClick }: Q001ReportProps) {
   const data = useMemo(() => analyzeQ001(), []);
 
   const chartData = data.initiatives
     .filter((i) => i.efficiency > 0)
     .map((i) => ({
+      id: i.id,
       name: i.name.length > 30 ? i.name.slice(0, 28) + "..." : i.name,
       fullName: i.name,
       efficiency: i.efficiency,
@@ -183,7 +188,17 @@ export default function Q001Report() {
               tickLine={false}
             />
             <Tooltip content={<ChartTooltip />} cursor={{ fill: "rgba(148, 163, 184, 0.08)" }} />
-            <Bar dataKey="efficiency" radius={[0, 4, 4, 0]} barSize={20}>
+            <Bar
+              dataKey="efficiency"
+              radius={[0, 4, 4, 0]}
+              barSize={20}
+              cursor={onInitiativeClick ? "pointer" : undefined}
+              onClick={(_data: unknown, index: number) => {
+                if (onInitiativeClick && chartData[index]) {
+                  onInitiativeClick(chartData[index].id);
+                }
+              }}
+            >
               {chartData.map((entry) => (
                 <Cell
                   key={entry.fullName}
@@ -218,7 +233,12 @@ export default function Q001Report() {
           <div className="space-y-2">
             {data.topPerformers.slice(0, 5).map((i) => (
               <div key={i.id} className="flex items-baseline justify-between">
-                <span className="text-sm text-gray-300">{i.name}</span>
+                <button
+                  onClick={() => onInitiativeClick?.(i.id)}
+                  className="text-sm text-gray-300 hover:text-blue-300 transition-colors text-left"
+                >
+                  {i.name}
+                </button>
                 <span className="text-sm font-medium text-green-400">
                   {i.efficiency.toFixed(1)}x return
                   <span className="text-gray-500 ml-2">
@@ -277,8 +297,13 @@ export default function Q001Report() {
                     i.roiCumulative < 0 ? "bg-red-500/5" : ""
                   }`}
                 >
-                  <td className="px-5 py-3 text-gray-300 max-w-[260px]">
-                    <div className="truncate">{i.name}</div>
+                  <td className="px-5 py-3 max-w-[260px]">
+                    <button
+                      onClick={() => onInitiativeClick?.(i.id)}
+                      className="truncate text-gray-300 hover:text-blue-300 transition-colors text-left block max-w-full"
+                    >
+                      {i.name}
+                    </button>
                     <div className="text-xs text-gray-600">{i.department}</div>
                   </td>
                   <td className="px-3 py-3">
@@ -344,7 +369,12 @@ export default function Q001Report() {
           <div className="space-y-4">
             {data.underperformers.map((i) => (
               <div key={i.id}>
-                <p className="text-sm font-medium text-gray-200">{i.name}</p>
+                <button
+                  onClick={() => onInitiativeClick?.(i.id)}
+                  className="text-sm font-medium text-gray-200 hover:text-blue-300 transition-colors text-left"
+                >
+                  {i.name}
+                </button>
                 <p className="text-sm text-gray-400 mt-1">
                   {formatDollars(i.budgetSpent)} spent with{" "}
                   {i.roiCumulative < 0
@@ -377,7 +407,12 @@ export default function Q001Report() {
           <div className="space-y-4">
             {data.watchList.map((i) => (
               <div key={i.id}>
-                <p className="text-sm font-medium text-gray-200">{i.name}</p>
+                <button
+                  onClick={() => onInitiativeClick?.(i.id)}
+                  className="text-sm font-medium text-gray-200 hover:text-blue-300 transition-colors text-left"
+                >
+                  {i.name}
+                </button>
                 <p className="text-sm text-gray-400 mt-1">
                   {i.adoptionTrend === "down" && "Adoption declining. "}
                   {i.q1Delta < 0 && "ROI regressed this quarter. "}

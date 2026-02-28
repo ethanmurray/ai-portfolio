@@ -40,14 +40,16 @@ export interface ReportResult {
 }
 
 export interface ActiveReport {
-  type: "question" | "summary" | "custom" | "canned";
+  type: "question" | "summary" | "custom" | "canned" | "initiative";
   questionId?: string;
   categoryId?: string;
+  initiativeId?: string;
   customQuestion?: string;
   questionText: string;
   horizon: string;
   isLoading: boolean;
   result?: ReportResult;
+  previousReport?: ActiveReport;
 }
 
 // Search types
