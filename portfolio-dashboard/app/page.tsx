@@ -122,6 +122,7 @@ export default function Home() {
         };
         setSelectedCategory(q.category.id);
         setActiveReport(report);
+        window.scrollTo(0, 0);
         return;
       }
 
@@ -136,6 +137,7 @@ export default function Home() {
       };
 
       setSelectedCategory(q.category.id);
+      window.scrollTo(0, 0);
       runReport(report, q.text, {
         analysis_hints: q.analysis_hints,
         decision_type: q.decision_type,
@@ -231,6 +233,7 @@ export default function Home() {
         previousReport: activeReport || undefined,
       };
       setActiveReport(report);
+      window.scrollTo(0, 0);
     },
     [activeReport, selectedHorizon]
   );
@@ -242,6 +245,7 @@ export default function Home() {
     } else {
       setActiveReport(null);
     }
+    window.scrollTo(0, 0);
   }, [activeReport]);
 
   // Handle category click from report breadcrumb
