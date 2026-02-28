@@ -1,0 +1,630 @@
+{
+  "categories": [
+    {
+      "id": "capital-allocation",
+      "name": "Capital Allocation & Portfolio Strategy",
+      "short_name": "Portfolio Strategy",
+      "icon": "target",
+      "owners": ["CEO", "CFO", "Chief Strategy Officer"],
+      "core_tension": "Are we investing in the right things, at the right pace?",
+      "questions": [
+        {
+          "id": "q-001",
+          "horizon": "now",
+          "text": "Which initiatives are delivering value this quarter — and which are burning cash with little to show?",
+          "intent_keywords": ["value", "ROI", "spend", "burning", "delivering", "underperforming", "waste"],
+          "decision_type": "continue_or_cut",
+          "analysis_hints": "Compare budget_spent vs roi_cumulative and adoption_rate. Flag initiatives where spend is high but ROI is negative and adoption is below 0.3."
+        },
+        {
+          "id": "q-002",
+          "horizon": "now",
+          "text": "Are any initiatives stuck in pilot purgatory that need a go/no-go decision?",
+          "intent_keywords": ["pilot", "stuck", "stalled", "purgatory", "go/no-go", "decision", "scaling"],
+          "decision_type": "advance_or_kill",
+          "analysis_hints": "Find initiatives with status 'pilot' that have been running for more than 6 months. Cross-reference with adoption trends and risk scores."
+        },
+        {
+          "id": "q-003",
+          "horizon": "now",
+          "text": "Where are we duplicating effort across departments or vendors?",
+          "intent_keywords": ["duplicate", "overlap", "redundant", "consolidate", "departments", "vendors"],
+          "decision_type": "consolidate",
+          "analysis_hints": "Group initiatives by strategic_priority and department. Look for similar descriptions or overlapping vendor usage."
+        },
+        {
+          "id": "q-004",
+          "horizon": "6_month",
+          "text": "Which pilots are scale-ready and what do they need to get there?",
+          "intent_keywords": ["scale", "ready", "pilot", "expand", "rollout", "next phase"],
+          "decision_type": "advance_or_kill",
+          "analysis_hints": "Filter pilot-status initiatives with high adoption (>0.6), positive ROI trend, and low/medium risk scores. Check resource_allocation for blockers."
+        },
+        {
+          "id": "q-005",
+          "horizon": "6_month",
+          "text": "What funding reallocation would improve near-term margin or throughput?",
+          "intent_keywords": ["funding", "reallocation", "budget", "margin", "throughput", "redirect", "money"],
+          "decision_type": "reallocate",
+          "analysis_hints": "Rank initiatives by ROI efficiency (roi_cumulative / budget_spent). Identify high-spend low-return items and high-return underfunded items."
+        },
+        {
+          "id": "q-006",
+          "horizon": "6_month",
+          "text": "Where do we need to invest in data or platform capacity to unblock the portfolio?",
+          "intent_keywords": ["data", "platform", "infrastructure", "blocked", "unblock", "capacity", "integration"],
+          "decision_type": "invest",
+          "analysis_hints": "Check resource_allocation.blocked_by across all initiatives. Group and count blocking reasons."
+        },
+        {
+          "id": "q-007",
+          "horizon": "6_month",
+          "text": "Do we have the right mix of quick wins vs. long-term bets?",
+          "intent_keywords": ["mix", "balance", "quick wins", "long-term", "portfolio", "bets", "horizon"],
+          "decision_type": "rebalance",
+          "analysis_hints": "Classify initiatives by time-to-value (projected_end_date - start_date) and plot against budget allocation. Show the distribution."
+        },
+        {
+          "id": "q-008",
+          "horizon": "12_month",
+          "text": "What's portfolio ROI vs. plan — are we on track to deliver what we promised the board?",
+          "intent_keywords": ["ROI", "plan", "track", "board", "promise", "target", "forecast"],
+          "decision_type": "course_correct",
+          "analysis_hints": "Compare 12_month projections against current trajectory (extrapolate recent monthly_metrics). Flag gaps between projected and actual."
+        },
+        {
+          "id": "q-009",
+          "horizon": "12_month",
+          "text": "Which domains should we concentrate on next year — clinical, rev cycle, or operations?",
+          "intent_keywords": ["domains", "concentrate", "focus", "next year", "clinical", "revenue cycle", "operations"],
+          "decision_type": "prioritize",
+          "analysis_hints": "Group initiatives by department/domain. Compare aggregate ROI, adoption, and risk across domains. Show which domains have the best return profile."
+        },
+        {
+          "id": "q-010",
+          "horizon": "12_month",
+          "text": "Do we need to consolidate vendors or renegotiate contracts?",
+          "intent_keywords": ["vendor", "consolidate", "contract", "renegotiate", "spend", "suppliers"],
+          "decision_type": "consolidate",
+          "analysis_hints": "Analyze vendor distribution across initiatives, total spend per vendor, and performance of vendor-associated initiatives."
+        },
+        {
+          "id": "q-011",
+          "horizon": "3_year",
+          "text": "What capabilities must be core (built in-house) vs. outsourced?",
+          "intent_keywords": ["build", "buy", "core", "outsource", "in-house", "capability", "strategic"],
+          "decision_type": "build_vs_buy",
+          "analysis_hints": "Map initiatives by strategic_priority and vendor dependency. Identify which capabilities are central to multiple high-value initiatives."
+        },
+        {
+          "id": "q-012",
+          "horizon": "3_year",
+          "text": "What's our AI operating model — centralized, distributed, or hybrid — and do we have the talent plan?",
+          "intent_keywords": ["operating model", "centralized", "distributed", "talent", "team", "organization", "structure"],
+          "decision_type": "organizational_design",
+          "analysis_hints": "Analyze resource_allocation patterns across initiatives. Show how data scientists and engineers are distributed across departments."
+        },
+        {
+          "id": "q-013",
+          "horizon": "3_year",
+          "text": "How does the portfolio shift our strategic position on value-based care, access, quality, and growth?",
+          "intent_keywords": ["strategic position", "value-based care", "access", "quality", "growth", "competitive", "market"],
+          "decision_type": "strategic_direction",
+          "analysis_hints": "Map initiatives to strategic_priorities. Show investment and projected impact by priority area. Identify gaps in coverage."
+        }
+      ]
+    },
+    {
+      "id": "value-realization",
+      "name": "Value Realization & Financial Performance",
+      "short_name": "Value & ROI",
+      "icon": "dollar-sign",
+      "owners": ["CFO", "COO", "Service Line VPs"],
+      "core_tension": "Are we actually getting outcomes, or just spending money on technology?",
+      "questions": [
+        {
+          "id": "q-014",
+          "horizon": "now",
+          "text": "What value was realized this quarter — margin impact, time saved, denials prevented, throughput gained?",
+          "intent_keywords": ["value", "realized", "quarter", "margin", "time saved", "denials", "throughput", "results"],
+          "decision_type": "report",
+          "analysis_hints": "Aggregate last 3 months of monthly_metrics across all production initiatives. Sum fte_hours_saved, roi_cumulative changes, patient_outcomes_delta."
+        },
+        {
+          "id": "q-015",
+          "horizon": "now",
+          "text": "What's the evidence quality behind those ROI claims? Could we defend them to the board?",
+          "intent_keywords": ["evidence", "quality", "confidence", "defend", "board", "proof", "rigorous", "methodology"],
+          "decision_type": "validate",
+          "analysis_hints": "Cross-reference ROI claims with adoption_rate and error_rate trends. Flag initiatives where ROI is positive but adoption is low (suspicious) or error_rate is rising."
+        },
+        {
+          "id": "q-016",
+          "horizon": "now",
+          "text": "Is total AI spend growing faster than total AI benefits?",
+          "intent_keywords": ["spend", "benefits", "growing", "faster", "cost", "trend", "ratio"],
+          "decision_type": "course_correct",
+          "analysis_hints": "Plot total budget_spent over time against total roi_cumulative over time. Show the gap and trend direction."
+        },
+        {
+          "id": "q-017",
+          "horizon": "6_month",
+          "text": "Are we converting pilots into operational value with stable, measurable run-rates?",
+          "intent_keywords": ["converting", "pilots", "operational", "run-rate", "stable", "measurable", "production"],
+          "decision_type": "advance_or_kill",
+          "analysis_hints": "Track initiatives that transitioned from pilot to scaling/production. Compare their ROI trajectory before and after transition."
+        },
+        {
+          "id": "q-018",
+          "horizon": "6_month",
+          "text": "Which sites are outperforming on value realization — and why?",
+          "intent_keywords": ["sites", "outperforming", "variation", "best", "why", "facilities", "locations"],
+          "decision_type": "replicate",
+          "analysis_hints": "If site-level data exists, compare metrics by facility. Otherwise analyze by department as a proxy."
+        },
+        {
+          "id": "q-019",
+          "horizon": "6_month",
+          "text": "Is freed-up capacity actually translating into real results, or just slack?",
+          "intent_keywords": ["capacity", "FTE", "freed", "slack", "translating", "results", "hours saved", "productivity"],
+          "decision_type": "validate",
+          "analysis_hints": "Compare fte_hours_saved against roi_cumulative and patient_outcomes_delta. High hours saved with flat outcomes suggests capacity isn't being redirected."
+        },
+        {
+          "id": "q-020",
+          "horizon": "12_month",
+          "text": "What's total portfolio impact vs. baseline and vs. investment?",
+          "intent_keywords": ["total", "portfolio", "impact", "baseline", "investment", "return", "aggregate"],
+          "decision_type": "report",
+          "analysis_hints": "Sum all budget_allocated, budget_spent, and roi_cumulative. Show net position and trend. Compare against 12_month projections."
+        },
+        {
+          "id": "q-021",
+          "horizon": "12_month",
+          "text": "Are we measurably improving quality measures and patient experience scores?",
+          "intent_keywords": ["quality", "measures", "patient experience", "scores", "improving", "outcomes"],
+          "decision_type": "validate",
+          "analysis_hints": "Aggregate patient_outcomes_delta and user_satisfaction trends across clinically-focused initiatives."
+        },
+        {
+          "id": "q-022",
+          "horizon": "12_month",
+          "text": "Which initiatives should be standardized across the system to maximize returns?",
+          "intent_keywords": ["standardize", "scale", "system-wide", "maximize", "returns", "replicate", "expand"],
+          "decision_type": "advance_or_kill",
+          "analysis_hints": "Rank production initiatives by ROI efficiency and adoption rate. High-performing single-department initiatives are candidates for system-wide rollout."
+        },
+        {
+          "id": "q-023",
+          "horizon": "3_year",
+          "text": "Are we bending cost curves while sustaining quality gains?",
+          "intent_keywords": ["cost curves", "sustaining", "quality", "long-term", "trajectory", "structural"],
+          "decision_type": "strategic_direction",
+          "analysis_hints": "Plot long-term roi_cumulative and patient_outcomes_delta trends. Show whether gains are accelerating, plateauing, or declining."
+        },
+        {
+          "id": "q-024",
+          "horizon": "3_year",
+          "text": "What's the compounding value if we stay the course vs. change direction?",
+          "intent_keywords": ["compounding", "stay the course", "change direction", "scenario", "projection", "trajectory"],
+          "decision_type": "strategic_direction",
+          "analysis_hints": "Use 3_year projections to model current trajectory vs alternative allocation scenarios."
+        },
+        {
+          "id": "q-025",
+          "horizon": "3_year",
+          "text": "Can we quantify lives saved and outcomes improved in board-ready language?",
+          "intent_keywords": ["lives saved", "outcomes", "board", "quantify", "impact", "narrative", "story"],
+          "decision_type": "report",
+          "analysis_hints": "Synthesize patient_outcomes_delta across clinical initiatives into a cumulative impact narrative. Flag confidence levels."
+        }
+      ]
+    },
+    {
+      "id": "clinical-safety-risk",
+      "name": "Clinical Quality, Safety & Risk",
+      "short_name": "Safety & Risk",
+      "icon": "shield-alert",
+      "owners": ["CMO", "CMIO", "Chief Quality Officer", "Compliance"],
+      "core_tension": "Is AI helping patients safely, or creating new kinds of harm?",
+      "questions": [
+        {
+          "id": "q-026",
+          "horizon": "now",
+          "text": "Do we have any red-flag safety, drift, or incident items requiring immediate action?",
+          "intent_keywords": ["red flag", "safety", "drift", "incident", "urgent", "immediate", "alert", "critical"],
+          "decision_type": "intervene",
+          "analysis_hints": "Filter risks by severity='high' or mitigation_status='not_started'. Cross-reference with recent error_rate spikes in monthly_metrics."
+        },
+        {
+          "id": "q-027",
+          "horizon": "now",
+          "text": "Which models are operating without up-to-date validation?",
+          "intent_keywords": ["validation", "overdue", "models", "expired", "review", "stale", "compliance"],
+          "decision_type": "intervene",
+          "analysis_hints": "Check risks.last_reviewed dates. Flag any where last_reviewed is more than 90 days ago, especially for production initiatives."
+        },
+        {
+          "id": "q-028",
+          "horizon": "now",
+          "text": "Is there shadow AI usage outside approved tools?",
+          "intent_keywords": ["shadow AI", "unapproved", "unauthorized", "rogue", "outside", "unsanctioned"],
+          "decision_type": "investigate",
+          "analysis_hints": "This question may require qualitative data not in the dataset. Flag it and suggest governance review if no data is available."
+        },
+        {
+          "id": "q-029",
+          "horizon": "now",
+          "text": "Where does clinical risk concentrate — which initiatives and which patient populations?",
+          "intent_keywords": ["clinical risk", "concentrate", "patient populations", "where", "highest risk"],
+          "decision_type": "prioritize",
+          "analysis_hints": "Group risks by initiative and risk_type. Overlay with initiative department and patient population data if available."
+        },
+        {
+          "id": "q-030",
+          "horizon": "6_month",
+          "text": "Are bias and equity evaluations complete across key cohorts and sites?",
+          "intent_keywords": ["bias", "equity", "evaluation", "cohorts", "fairness", "disparity", "demographic"],
+          "decision_type": "validate",
+          "analysis_hints": "Check for bias-related risks across initiatives. Flag initiatives in production without a completed bias evaluation."
+        },
+        {
+          "id": "q-031",
+          "horizon": "6_month",
+          "text": "Are we audit-ready — documentation, lineage, monitoring, approval records?",
+          "intent_keywords": ["audit", "ready", "documentation", "lineage", "monitoring", "compliance", "records"],
+          "decision_type": "validate",
+          "analysis_hints": "Assess completeness of risk documentation across initiatives. Flag gaps in mitigation_status and last_reviewed dates."
+        },
+        {
+          "id": "q-032",
+          "horizon": "6_month",
+          "text": "What's our residual risk by domain, and who owns each item?",
+          "intent_keywords": ["residual risk", "domain", "owner", "responsibility", "accountability", "remaining"],
+          "decision_type": "delegate",
+          "analysis_hints": "Group open risks by risk_type and initiative owner. Show severity distribution and mitigation status for each owner."
+        },
+        {
+          "id": "q-033",
+          "horizon": "12_month",
+          "text": "Are we meeting AI governance standards consistently system-wide?",
+          "intent_keywords": ["governance", "standards", "consistent", "system-wide", "compliance", "maturity"],
+          "decision_type": "course_correct",
+          "analysis_hints": "Analyze risk mitigation completion rates and validation currency across all initiatives. Show variance across departments."
+        },
+        {
+          "id": "q-034",
+          "horizon": "12_month",
+          "text": "Are regulatory changes forcing design changes in our AI systems?",
+          "intent_keywords": ["regulatory", "regulation", "CMS", "FDA", "state law", "compliance", "design changes"],
+          "decision_type": "adapt",
+          "analysis_hints": "Check for regulatory-type risks and their mitigation status. This may require supplemental external data."
+        },
+        {
+          "id": "q-035",
+          "horizon": "12_month",
+          "text": "Any algorithmic bias exposure that could become a legal or reputational issue?",
+          "intent_keywords": ["algorithmic bias", "legal", "reputational", "exposure", "liability", "discrimination"],
+          "decision_type": "mitigate",
+          "analysis_hints": "Filter for bias-related risks with severity='high' or mitigation_status != 'resolved'. Cross-reference with patient population data."
+        },
+        {
+          "id": "q-036",
+          "horizon": "3_year",
+          "text": "How do we manage model lifecycle at scale — hundreds of models and agents?",
+          "intent_keywords": ["lifecycle", "scale", "hundreds", "models", "agents", "management", "MLOps"],
+          "decision_type": "strategic_direction",
+          "analysis_hints": "Analyze current portfolio size and growth rate. Project forward to estimate scale of management challenge."
+        },
+        {
+          "id": "q-037",
+          "horizon": "3_year",
+          "text": "What's our risk appetite and policy for autonomous vs. assistive AI?",
+          "intent_keywords": ["risk appetite", "autonomous", "assistive", "policy", "guardrails", "human-in-loop"],
+          "decision_type": "strategic_direction",
+          "analysis_hints": "Categorize current initiatives by autonomy level. Show risk profile differences between autonomous and assistive deployments."
+        },
+        {
+          "id": "q-038",
+          "horizon": "3_year",
+          "text": "Are we structurally reducing enterprise AI risk, or just playing whack-a-mole?",
+          "intent_keywords": ["structural", "reducing", "enterprise risk", "systematic", "whack-a-mole", "reactive"],
+          "decision_type": "course_correct",
+          "analysis_hints": "Trend risk counts and severity over time. Show whether total open risks are growing or shrinking relative to portfolio size."
+        }
+      ]
+    },
+    {
+      "id": "adoption-workforce",
+      "name": "Adoption, Workforce & Change Management",
+      "short_name": "Adoption & Change",
+      "icon": "users",
+      "owners": ["COO", "CHRO", "CNO", "Department Chiefs"],
+      "core_tension": "Will humans actually use these tools — and are we helping or hurting the workforce?",
+      "questions": [
+        {
+          "id": "q-039",
+          "horizon": "now",
+          "text": "Who is using what, where, and how often? Where is adoption flat or declining?",
+          "intent_keywords": ["using", "adoption", "declining", "flat", "usage", "who", "where", "frequency"],
+          "decision_type": "investigate",
+          "analysis_hints": "Show adoption_rate trends for all initiatives over last 3 months. Flag any with declining or flat trends."
+        },
+        {
+          "id": "q-040",
+          "horizon": "now",
+          "text": "What are the top override reasons — what's broken in the workflow?",
+          "intent_keywords": ["override", "reasons", "broken", "workflow", "rejection", "workaround", "resistance"],
+          "decision_type": "investigate",
+          "analysis_hints": "Analyze error_rate and user_satisfaction trends. Low satisfaction + high error rate suggests workflow problems."
+        },
+        {
+          "id": "q-041",
+          "horizon": "now",
+          "text": "Which departments or facilities are being left behind?",
+          "intent_keywords": ["left behind", "departments", "facilities", "lagging", "gap", "underserved", "disparity"],
+          "decision_type": "intervene",
+          "analysis_hints": "Compare adoption_rate and fte_hours_saved across departments. Identify departments with no or minimal AI initiative coverage."
+        },
+        {
+          "id": "q-042",
+          "horizon": "6_month",
+          "text": "Where should we invest in workflow redesign vs. retraining vs. product changes?",
+          "intent_keywords": ["workflow", "redesign", "retraining", "product changes", "invest", "improve", "fix"],
+          "decision_type": "invest",
+          "analysis_hints": "Cross-reference low adoption with error_rate, user_satisfaction, and risk data to diagnose root causes by initiative."
+        },
+        {
+          "id": "q-043",
+          "horizon": "6_month",
+          "text": "Are we seeing early signals of burnout reduction or clinician satisfaction improvement?",
+          "intent_keywords": ["burnout", "satisfaction", "clinician", "workforce", "wellbeing", "improvement", "morale"],
+          "decision_type": "validate",
+          "analysis_hints": "Trend user_satisfaction and fte_hours_saved over time. Rising satisfaction alongside meaningful hours saved suggests positive workforce impact."
+        },
+        {
+          "id": "q-044",
+          "horizon": "6_month",
+          "text": "What's the net FTE impact across the portfolio — and is it creating the outcomes we intended?",
+          "intent_keywords": ["FTE", "impact", "net", "workforce", "headcount", "outcomes", "intended", "hours"],
+          "decision_type": "validate",
+          "analysis_hints": "Sum fte_hours_saved across all initiatives. Compare against roi_cumulative and patient_outcomes_delta to assess whether saved time is productive."
+        },
+        {
+          "id": "q-045",
+          "horizon": "12_month",
+          "text": "Are we scaling adoption across sites consistently, or is it patchwork?",
+          "intent_keywords": ["scaling", "consistent", "patchwork", "variation", "sites", "rollout", "standardization"],
+          "decision_type": "course_correct",
+          "analysis_hints": "Analyze adoption_rate variance across departments for production initiatives. High variance suggests inconsistent rollout."
+        },
+        {
+          "id": "q-046",
+          "horizon": "12_month",
+          "text": "What's the time-to-value by initiative type — how long from pilot to impact?",
+          "intent_keywords": ["time-to-value", "pilot", "impact", "speed", "velocity", "how long", "cycle time"],
+          "decision_type": "optimize",
+          "analysis_hints": "Calculate time from start_date to first positive ROI month for each initiative. Group by department or strategic_priority."
+        },
+        {
+          "id": "q-047",
+          "horizon": "12_month",
+          "text": "Are we reducing unwarranted variation in care delivery where it matters?",
+          "intent_keywords": ["variation", "care delivery", "standardization", "consistency", "unwarranted", "clinical"],
+          "decision_type": "validate",
+          "analysis_hints": "For clinically-focused initiatives, compare patient_outcomes_delta variance across the portfolio over time."
+        },
+        {
+          "id": "q-048",
+          "horizon": "3_year",
+          "text": "Have we institutionalized AI into standard operating procedures and training?",
+          "intent_keywords": ["institutionalized", "SOP", "standard", "procedures", "training", "embedded", "culture"],
+          "decision_type": "strategic_direction",
+          "analysis_hints": "Assess what percentage of initiatives are in 'production' status with high adoption (>0.7). Trend over time."
+        },
+        {
+          "id": "q-049",
+          "horizon": "3_year",
+          "text": "How is clinical culture shifting — trust, accountability, willingness to learn?",
+          "intent_keywords": ["culture", "trust", "accountability", "learning", "shift", "mindset", "clinical"],
+          "decision_type": "strategic_direction",
+          "analysis_hints": "Trend user_satisfaction and adoption_rate at portfolio level over the full time series. Rising baselines suggest cultural shift."
+        },
+        {
+          "id": "q-050",
+          "horizon": "3_year",
+          "text": "Are we retaining talent and avoiding tool fatigue?",
+          "intent_keywords": ["talent", "retention", "tool fatigue", "burnout", "turnover", "team", "capacity"],
+          "decision_type": "mitigate",
+          "analysis_hints": "Analyze resource_allocation concentration. Teams stretched across many initiatives may signal fatigue risk."
+        }
+      ]
+    },
+    {
+      "id": "patient-experience-equity",
+      "name": "Patient Experience & Equity",
+      "short_name": "Patient & Equity",
+      "icon": "heart",
+      "owners": ["Chief Experience Officer", "CMO", "Community Health"],
+      "core_tension": "Are patients noticing improvements, and are we reaching everyone — or widening gaps?",
+      "questions": [
+        {
+          "id": "q-051",
+          "horizon": "now",
+          "text": "Are patients experiencing measurable improvements from AI-enabled workflows?",
+          "intent_keywords": ["patients", "experiencing", "improvements", "measurable", "patient experience", "outcomes"],
+          "decision_type": "validate",
+          "analysis_hints": "Filter for patient-facing initiatives. Show patient_outcomes_delta and user_satisfaction trends for these initiatives."
+        },
+        {
+          "id": "q-052",
+          "horizon": "now",
+          "text": "Are any AI tools creating friction, confusion, or dissatisfaction in the patient journey?",
+          "intent_keywords": ["friction", "confusion", "dissatisfaction", "patient journey", "complaints", "negative"],
+          "decision_type": "intervene",
+          "analysis_hints": "Identify patient-facing initiatives with declining user_satisfaction or rising error_rate."
+        },
+        {
+          "id": "q-053",
+          "horizon": "6_month",
+          "text": "Are AI-enabled improvements reaching underserved populations, or are we widening disparities?",
+          "intent_keywords": ["underserved", "disparities", "equity", "populations", "widening", "gap", "access"],
+          "decision_type": "course_correct",
+          "analysis_hints": "Analyze which departments and patient populations are covered by high-performing initiatives vs. not. Flag equity gaps."
+        },
+        {
+          "id": "q-054",
+          "horizon": "6_month",
+          "text": "Which patient-facing AI tools have the highest and lowest satisfaction scores?",
+          "intent_keywords": ["patient-facing", "satisfaction", "scores", "highest", "lowest", "ranking", "tools"],
+          "decision_type": "prioritize",
+          "analysis_hints": "Rank patient-facing initiatives by latest user_satisfaction score. Show trend direction for each."
+        },
+        {
+          "id": "q-055",
+          "horizon": "12_month",
+          "text": "Are we improving access metrics — wait times, appointment availability, digital engagement — through AI?",
+          "intent_keywords": ["access", "wait times", "appointment", "availability", "digital", "engagement", "throughput"],
+          "decision_type": "validate",
+          "analysis_hints": "Analyze operational initiatives focused on access/throughput. Show trend in relevant metrics."
+        },
+        {
+          "id": "q-056",
+          "horizon": "12_month",
+          "text": "Can we tell a credible patient impact story to the board and the community?",
+          "intent_keywords": ["patient impact", "story", "board", "community", "credible", "narrative", "communication"],
+          "decision_type": "report",
+          "analysis_hints": "Synthesize top patient-facing outcomes across the portfolio. Assess evidence quality and confidence levels."
+        },
+        {
+          "id": "q-057",
+          "horizon": "3_year",
+          "text": "How is AI changing care model design — virtual-first, proactive management, continuous monitoring?",
+          "intent_keywords": ["care model", "virtual-first", "proactive", "continuous monitoring", "design", "transformation"],
+          "decision_type": "strategic_direction",
+          "analysis_hints": "Map initiatives by care model impact type. Show investment trajectory in transformative vs. incremental initiatives."
+        },
+        {
+          "id": "q-058",
+          "horizon": "3_year",
+          "text": "Are we building a system that serves all populations equitably as AI scales?",
+          "intent_keywords": ["equitably", "all populations", "scaling", "equity", "inclusive", "universal"],
+          "decision_type": "strategic_direction",
+          "analysis_hints": "Project current equity patterns forward. Identify where scaling existing initiatives could widen or narrow gaps."
+        }
+      ]
+    },
+    {
+      "id": "execution-risk-capacity",
+      "name": "Execution Risk & IT Capacity",
+      "short_name": "Execution & IT",
+      "icon": "server",
+      "owners": ["CIO/CTO", "CISO", "VP Enterprise Architecture"],
+      "core_tension": "Can we actually deliver this pipeline without breaking things or burning people out?",
+      "questions": [
+        {
+          "id": "q-059",
+          "horizon": "now",
+          "text": "What's blocking our highest-priority initiatives right now?",
+          "intent_keywords": ["blocking", "blocked", "priority", "bottleneck", "stuck", "impediment", "now"],
+          "decision_type": "intervene",
+          "analysis_hints": "Filter resource_allocation for non-null blocked_by. Cross-reference with initiative strategic_priority to show impact of each blocker."
+        },
+        {
+          "id": "q-060",
+          "horizon": "now",
+          "text": "What's our vendor concentration risk? If a key vendor fails or changes terms, what's exposed?",
+          "intent_keywords": ["vendor", "concentration", "risk", "fails", "dependency", "exposure", "single point"],
+          "decision_type": "mitigate",
+          "analysis_hints": "Group initiatives by vendor. Show total budget and strategic importance concentrated in each vendor. Flag single-vendor dependencies."
+        },
+        {
+          "id": "q-061",
+          "horizon": "now",
+          "text": "Are there cybersecurity or data integrity concerns with any deployed AI systems?",
+          "intent_keywords": ["cybersecurity", "data integrity", "security", "breach", "vulnerability", "deployed"],
+          "decision_type": "intervene",
+          "analysis_hints": "Filter risks for risk_type related to security or data integrity. Show severity and mitigation status."
+        },
+        {
+          "id": "q-062",
+          "horizon": "6_month",
+          "text": "Can IT actually deliver this pipeline without burning out the team?",
+          "intent_keywords": ["IT", "deliver", "pipeline", "burnout", "capacity", "team", "overloaded", "sustainable"],
+          "decision_type": "course_correct",
+          "analysis_hints": "Sum resource_allocation across all active initiatives. Show total demand for data_scientists, engineers, clinical_liaisons vs. reasonable capacity assumptions."
+        },
+        {
+          "id": "q-063",
+          "horizon": "6_month",
+          "text": "Do we have the talent pipeline to deliver the next wave of initiatives?",
+          "intent_keywords": ["talent", "pipeline", "hire", "recruit", "skills", "next wave", "team", "staffing"],
+          "decision_type": "invest",
+          "analysis_hints": "Compare current resource utilization against projected needs from 6_month and 12_month pipeline. Flag skill gaps."
+        },
+        {
+          "id": "q-064",
+          "horizon": "6_month",
+          "text": "Where should we build vs. buy vs. partner?",
+          "intent_keywords": ["build", "buy", "partner", "make", "vendor", "in-house", "outsource"],
+          "decision_type": "build_vs_buy",
+          "analysis_hints": "Analyze cost and performance patterns across vendor-built vs. internally-built initiatives."
+        },
+        {
+          "id": "q-065",
+          "horizon": "12_month",
+          "text": "Are we keeping up with infrastructure and integration debt, or is it accumulating?",
+          "intent_keywords": ["infrastructure", "integration", "debt", "technical debt", "accumulating", "maintenance"],
+          "decision_type": "course_correct",
+          "analysis_hints": "Track blocked_by frequency over time. Rising integration-related blockers suggest accumulating debt."
+        },
+        {
+          "id": "q-066",
+          "horizon": "12_month",
+          "text": "What's our vendor exit strategy for our most critical AI dependencies?",
+          "intent_keywords": ["vendor exit", "strategy", "critical", "dependency", "lock-in", "contingency"],
+          "decision_type": "mitigate",
+          "analysis_hints": "Identify top vendors by budget concentration and number of dependent initiatives. Flag those without alternatives."
+        },
+        {
+          "id": "q-067",
+          "horizon": "3_year",
+          "text": "Do we have a scalable data and AI platform, or are we stitching together point solutions?",
+          "intent_keywords": ["scalable", "platform", "point solutions", "architecture", "stitching", "fragmented"],
+          "decision_type": "strategic_direction",
+          "analysis_hints": "Analyze technology diversity across initiatives. High fragmentation suggests point-solution problem."
+        },
+        {
+          "id": "q-068",
+          "horizon": "3_year",
+          "text": "What's the total cost of ownership for our AI infrastructure at scale?",
+          "intent_keywords": ["total cost", "ownership", "TCO", "infrastructure", "scale", "operating cost"],
+          "decision_type": "strategic_direction",
+          "analysis_hints": "Project current cost trends (budget_spent) forward. Model infrastructure cost growth vs. portfolio growth."
+        }
+      ]
+    }
+  ],
+  "time_horizons": [
+    {
+      "id": "now",
+      "label": "Right Now",
+      "description": "What needs attention this week or this quarter"
+    },
+    {
+      "id": "6_month",
+      "label": "6 Months",
+      "description": "What to plan for and decide in the next two quarters"
+    },
+    {
+      "id": "12_month",
+      "label": "12 Months",
+      "description": "Are we on track for annual goals and board commitments"
+    },
+    {
+      "id": "3_year",
+      "label": "3 Years",
+      "description": "Strategic direction, operating model, and long-term positioning"
+    }
+  ]
+}

@@ -1,0 +1,2139 @@
+{
+  "as_of": "2026-02-27",
+  "organization": "Cascade Health System",
+  "initiatives": [
+    {
+      "id": "init-001",
+      "name": "Ambient Clinical Documentation (DAX Copilot)",
+      "department": "Primary Care",
+      "status": "production",
+      "start_date": "2024-09-01",
+      "projected_end_date": "2026-06-01",
+      "budget_allocated": 2130000,
+      "budget_spent": 1810500,
+      "owner": "Dr. Sarah Chen, CMIO",
+      "strategic_priority": "Clinical Excellence",
+      "risk_score": 1,
+      "description": "DAX Copilot uses ambient AI to listen to patient-provider conversations during clinical encounters and automatically generates structured clinical notes in the EHR. The system captures the full context of the visit, including history of present illness, review of systems, physical exam findings, ass"
+    },
+    {
+      "id": "init-002",
+      "name": "Sepsis Early Warning System (eCART)",
+      "department": "Inpatient Medicine",
+      "status": "pilot",
+      "start_date": "2025-06-01",
+      "projected_end_date": "2026-09-01",
+      "budget_allocated": 900000,
+      "budget_spent": 405000,
+      "owner": "Dr. Michael Torres, Chief of Hospital Medicine",
+      "strategic_priority": "Clinical Excellence",
+      "risk_score": 6,
+      "description": "The eCART (electronic Cardiac Arrest Risk Triage) system continuously analyzes over 100 variables from the EHR in real-time, including vital signs, lab results, nursing assessments, and medication orders, to generate a deterioration risk score for every inpatient. When a patient's risk exceeds a val"
+    },
+    {
+      "id": "init-003",
+      "name": "AI Radiology Triage and Prioritization",
+      "department": "Radiology",
+      "status": "pilot",
+      "start_date": "2025-11-01",
+      "projected_end_date": "2027-06-01",
+      "budget_allocated": 1070000,
+      "budget_spent": 160500,
+      "owner": "Dr. Rebecca Okafor, Chair of Radiology",
+      "strategic_priority": "Clinical Excellence",
+      "risk_score": 4,
+      "description": "This proposed solution would deploy FDA-cleared AI algorithms to automatically analyze incoming imaging studies (CT, MRI, X-ray) and prioritize the radiologist worklist based on clinical urgency. Critical findings such as intracranial hemorrhage, pulmonary embolism, aortic dissection, pneumothorax, "
+    },
+    {
+      "id": "init-004",
+      "name": "Predictive Patient No-Show Model",
+      "department": "Ambulatory Operations",
+      "status": "production",
+      "start_date": "2024-09-01",
+      "projected_end_date": "2026-06-01",
+      "budget_allocated": 275000,
+      "budget_spent": 233750,
+      "owner": "Carlos Reyes, VP of Ambulatory Operations",
+      "strategic_priority": "Operational Efficiency",
+      "risk_score": 1,
+      "description": "Our data science team built a gradient-boosted decision tree model that predicts the likelihood of a patient no-showing for a scheduled appointment. The model incorporates 47 features including historical no-show patterns, appointment lead time, day of week, weather forecast, distance from clinic, i"
+    },
+    {
+      "id": "init-005",
+      "name": "AI Mammography Screening (ProFound AI)",
+      "department": "Radiology",
+      "status": "production",
+      "start_date": "2024-09-01",
+      "projected_end_date": "2026-06-01",
+      "budget_allocated": 605000,
+      "budget_spent": 514250,
+      "owner": "Dr. Anita Gupta, Medical Director of Breast Imaging",
+      "strategic_priority": "Clinical Excellence",
+      "risk_score": 4,
+      "description": "ProFound AI is an FDA-cleared deep learning system that analyzes 2D and 3D (tomosynthesis) mammography images in real-time as a concurrent reader alongside the interpreting radiologist. The system generates case-level and lesion-level malignancy certainty scores, highlights suspicious regions with A"
+    },
+    {
+      "id": "init-006",
+      "name": "Acute Kidney Injury Early Prediction System",
+      "department": "Nephrology",
+      "status": "production",
+      "start_date": "2024-09-01",
+      "projected_end_date": "2026-06-01",
+      "budget_allocated": 330000,
+      "budget_spent": 280500,
+      "owner": "Dr. Priya Sharma, Chief of Nephrology",
+      "strategic_priority": "Clinical Excellence",
+      "risk_score": 3,
+      "description": "Our data science team developed a gradient-boosted machine learning model that predicts the onset of acute kidney injury (AKI) up to 48 hours before a rise in serum creatinine, which is the traditional laboratory marker. The model continuously analyzes 62 input features from the EHR including vital "
+    },
+    {
+      "id": "init-007",
+      "name": "Opioid Use Disorder Risk Prediction and Intervention",
+      "department": "Pain Management",
+      "status": "stalled",
+      "start_date": "2024-09-01",
+      "projected_end_date": "2026-06-01",
+      "budget_allocated": 355000,
+      "budget_spent": 301750,
+      "owner": "Dr. Rachel Kim, Chief of Pain Management and Addiction Medicine",
+      "strategic_priority": "Clinical Excellence",
+      "risk_score": 8,
+      "description": "This system combines the Appriss NarxCare platform (which integrates state Prescription Drug Monitoring Program data, overdose risk scores, and medication history) with an in-house machine learning model that incorporates additional EHR-derived features \u2014 including behavioral health diagnoses, socia"
+    },
+    {
+      "id": "init-008",
+      "name": "OR Scheduling and Block Optimization",
+      "department": "Surgical Services",
+      "status": "pilot",
+      "start_date": "2025-06-01",
+      "projected_end_date": "2026-09-01",
+      "budget_allocated": 1300000,
+      "budget_spent": 585000,
+      "owner": "Dr. James Whitfield, Chief of Surgery",
+      "strategic_priority": "Operational Efficiency",
+      "risk_score": 4,
+      "description": "The Qventus perioperative platform ingests historical surgical case data, surgeon preferences, case duration variability, equipment and staffing constraints, and real-time schedule changes to dynamically optimize OR block allocation and daily scheduling. The system uses constraint-based optimization"
+    },
+    {
+      "id": "init-009",
+      "name": "AI-Powered Denial Management",
+      "department": "Revenue Cycle",
+      "status": "production",
+      "start_date": "2024-09-01",
+      "projected_end_date": "2026-06-01",
+      "budget_allocated": 1590000,
+      "budget_spent": 1351500,
+      "owner": "Janet Williams, VP of Revenue Cycle",
+      "strategic_priority": "Revenue Growth",
+      "risk_score": 2,
+      "description": "The AKASA denial management platform uses machine learning and NLP to ingest, categorize, prioritize, and draft appeals for denied claims in real-time. The system automatically reads remittance advice and denial reason codes, matches them against the original claim and clinical documentation, identi"
+    },
+    {
+      "id": "init-010",
+      "name": "AI Nurse Staffing and Scheduling Optimization",
+      "department": "Nursing Administration",
+      "status": "production",
+      "start_date": "2024-09-01",
+      "projected_end_date": "2026-06-01",
+      "budget_allocated": 1600000,
+      "budget_spent": 1360000,
+      "owner": "Christine Marquardt, CNO",
+      "strategic_priority": "Operational Efficiency",
+      "risk_score": 4,
+      "description": "This hybrid solution combines a commercial workforce management platform with in-house machine learning models to optimize nurse staffing and scheduling across the Cascade Health System. The in-house predictive models forecast patient census and acuity at the unit level 72 hours in advance, generati"
+    },
+    {
+      "id": "init-011",
+      "name": "Contact Center Voice AI for Patient Access",
+      "department": "Patient Access",
+      "status": "scaling",
+      "start_date": "2024-06-01",
+      "projected_end_date": "2026-12-01",
+      "budget_allocated": 850000,
+      "budget_spent": 595000,
+      "owner": "Lisa Thornton, VP of Patient Access",
+      "strategic_priority": "Cost Reduction",
+      "risk_score": 4,
+      "description": "The Hyro Health voice AI platform serves as an intelligent front-end to our patient contact center, handling inbound calls for appointment scheduling, appointment changes and cancellations, clinic hours and directions, provider availability lookups, prescription refill requests, and general system n"
+    },
+    {
+      "id": "init-012",
+      "name": "Population Health Risk Stratification Engine",
+      "department": "Population Health Management",
+      "status": "production",
+      "start_date": "2024-09-01",
+      "projected_end_date": "2026-06-01",
+      "budget_allocated": 4300000,
+      "budget_spent": 3655000,
+      "owner": "David Cheng, MD, Chief Population Health Officer",
+      "strategic_priority": "Patient Experience",
+      "risk_score": 6,
+      "description": "The Population Health Risk Stratification Engine ingests claims data, clinical EHR data, pharmacy fills, lab results, health risk assessments, social determinants, and connected device data for Cascade Health's 1.2 million covered lives to generate comprehensive, multi-dimensional risk scores. The s"
+    }
+  ],
+  "monthly_metrics": [
+    {
+      "initiative_id": "init-001",
+      "month": "2025-03",
+      "adoption_rate": 0.4,
+      "roi_cumulative": -11457,
+      "fte_hours_saved": 602,
+      "error_rate": 0.035,
+      "patient_outcomes_delta": 0.012,
+      "user_satisfaction": 3.4
+    },
+    {
+      "initiative_id": "init-001",
+      "month": "2025-04",
+      "adoption_rate": 0.52,
+      "roi_cumulative": 59263,
+      "fte_hours_saved": 789,
+      "error_rate": 0.031,
+      "patient_outcomes_delta": 0.03,
+      "user_satisfaction": 3.5
+    },
+    {
+      "initiative_id": "init-001",
+      "month": "2025-05",
+      "adoption_rate": 0.51,
+      "roi_cumulative": 82206,
+      "fte_hours_saved": 778,
+      "error_rate": 0.034,
+      "patient_outcomes_delta": 0.042,
+      "user_satisfaction": 3.8
+    },
+    {
+      "initiative_id": "init-001",
+      "month": "2025-06",
+      "adoption_rate": 0.6,
+      "roi_cumulative": 241352,
+      "fte_hours_saved": 918,
+      "error_rate": 0.027,
+      "patient_outcomes_delta": 0.05,
+      "user_satisfaction": 4.0
+    },
+    {
+      "initiative_id": "init-001",
+      "month": "2025-07",
+      "adoption_rate": 0.58,
+      "roi_cumulative": 260303,
+      "fte_hours_saved": 874,
+      "error_rate": 0.029,
+      "patient_outcomes_delta": 0.047,
+      "user_satisfaction": 3.8
+    },
+    {
+      "initiative_id": "init-001",
+      "month": "2025-08",
+      "adoption_rate": 0.72,
+      "roi_cumulative": 608264,
+      "fte_hours_saved": 1093,
+      "error_rate": 0.021,
+      "patient_outcomes_delta": 0.055,
+      "user_satisfaction": 3.9
+    },
+    {
+      "initiative_id": "init-001",
+      "month": "2025-09",
+      "adoption_rate": 0.71,
+      "roi_cumulative": 671685,
+      "fte_hours_saved": 1067,
+      "error_rate": 0.026,
+      "patient_outcomes_delta": 0.076,
+      "user_satisfaction": 4.1
+    },
+    {
+      "initiative_id": "init-001",
+      "month": "2025-10",
+      "adoption_rate": 0.81,
+      "roi_cumulative": 1072139,
+      "fte_hours_saved": 1236,
+      "error_rate": 0.016,
+      "patient_outcomes_delta": 0.065,
+      "user_satisfaction": 4.2
+    },
+    {
+      "initiative_id": "init-001",
+      "month": "2025-11",
+      "adoption_rate": 0.85,
+      "roi_cumulative": 1322917,
+      "fte_hours_saved": 1291,
+      "error_rate": 0.018,
+      "patient_outcomes_delta": 0.088,
+      "user_satisfaction": 4.1
+    },
+    {
+      "initiative_id": "init-001",
+      "month": "2025-12",
+      "adoption_rate": 0.83,
+      "roi_cumulative": 1400181,
+      "fte_hours_saved": 1259,
+      "error_rate": 0.02,
+      "patient_outcomes_delta": 0.101,
+      "user_satisfaction": 4.5
+    },
+    {
+      "initiative_id": "init-001",
+      "month": "2026-01",
+      "adoption_rate": 0.89,
+      "roi_cumulative": 1775265,
+      "fte_hours_saved": 1357,
+      "error_rate": 0.014,
+      "patient_outcomes_delta": 0.088,
+      "user_satisfaction": 4.4
+    },
+    {
+      "initiative_id": "init-001",
+      "month": "2026-02",
+      "adoption_rate": 0.92,
+      "roi_cumulative": 2057492,
+      "fte_hours_saved": 1394,
+      "error_rate": 0.012,
+      "patient_outcomes_delta": 0.107,
+      "user_satisfaction": 4.3
+    },
+    {
+      "initiative_id": "init-002",
+      "month": "2025-03",
+      "adoption_rate": 0.06,
+      "roi_cumulative": -17449,
+      "fte_hours_saved": 17,
+      "error_rate": 0.075,
+      "patient_outcomes_delta": 0.004,
+      "user_satisfaction": 2.9
+    },
+    {
+      "initiative_id": "init-002",
+      "month": "2025-04",
+      "adoption_rate": 0.13,
+      "roi_cumulative": -2239,
+      "fte_hours_saved": 12,
+      "error_rate": 0.077,
+      "patient_outcomes_delta": 0.014,
+      "user_satisfaction": 3.2
+    },
+    {
+      "initiative_id": "init-002",
+      "month": "2025-05",
+      "adoption_rate": 0.14,
+      "roi_cumulative": 8846,
+      "fte_hours_saved": 10,
+      "error_rate": 0.068,
+      "patient_outcomes_delta": 0.004,
+      "user_satisfaction": 2.9
+    },
+    {
+      "initiative_id": "init-002",
+      "month": "2025-06",
+      "adoption_rate": 0.15,
+      "roi_cumulative": 20951,
+      "fte_hours_saved": 27,
+      "error_rate": 0.057,
+      "patient_outcomes_delta": 0.031,
+      "user_satisfaction": 3.3
+    },
+    {
+      "initiative_id": "init-002",
+      "month": "2025-07",
+      "adoption_rate": 0.23,
+      "roi_cumulative": 126206,
+      "fte_hours_saved": 35,
+      "error_rate": 0.069,
+      "patient_outcomes_delta": 0.028,
+      "user_satisfaction": 3.6
+    },
+    {
+      "initiative_id": "init-002",
+      "month": "2025-08",
+      "adoption_rate": 0.33,
+      "roi_cumulative": 311947,
+      "fte_hours_saved": 28,
+      "error_rate": 0.059,
+      "patient_outcomes_delta": 0.015,
+      "user_satisfaction": 3.6
+    },
+    {
+      "initiative_id": "init-002",
+      "month": "2025-09",
+      "adoption_rate": 0.36,
+      "roi_cumulative": 413449,
+      "fte_hours_saved": 51,
+      "error_rate": 0.048,
+      "patient_outcomes_delta": 0.025,
+      "user_satisfaction": 3.3
+    },
+    {
+      "initiative_id": "init-002",
+      "month": "2025-10",
+      "adoption_rate": 0.3,
+      "roi_cumulative": 357760,
+      "fte_hours_saved": 33,
+      "error_rate": 0.056,
+      "patient_outcomes_delta": 0.047,
+      "user_satisfaction": 3.5
+    },
+    {
+      "initiative_id": "init-002",
+      "month": "2025-11",
+      "adoption_rate": 0.36,
+      "roi_cumulative": 530537,
+      "fte_hours_saved": 51,
+      "error_rate": 0.038,
+      "patient_outcomes_delta": 0.046,
+      "user_satisfaction": 3.7
+    },
+    {
+      "initiative_id": "init-002",
+      "month": "2025-12",
+      "adoption_rate": 0.41,
+      "roi_cumulative": 712717,
+      "fte_hours_saved": 42,
+      "error_rate": 0.039,
+      "patient_outcomes_delta": 0.054,
+      "user_satisfaction": 3.7
+    },
+    {
+      "initiative_id": "init-002",
+      "month": "2026-01",
+      "adoption_rate": 0.43,
+      "roi_cumulative": 846141,
+      "fte_hours_saved": 49,
+      "error_rate": 0.034,
+      "patient_outcomes_delta": 0.031,
+      "user_satisfaction": 3.7
+    },
+    {
+      "initiative_id": "init-002",
+      "month": "2026-02",
+      "adoption_rate": 0.6,
+      "roi_cumulative": 1449084,
+      "fte_hours_saved": 68,
+      "error_rate": 0.025,
+      "patient_outcomes_delta": 0.04,
+      "user_satisfaction": 3.8
+    },
+    {
+      "initiative_id": "init-003",
+      "month": "2025-03",
+      "adoption_rate": 0.1,
+      "roi_cumulative": 7495,
+      "fte_hours_saved": 38,
+      "error_rate": 0.086,
+      "patient_outcomes_delta": 0.019,
+      "user_satisfaction": 3.0
+    },
+    {
+      "initiative_id": "init-003",
+      "month": "2025-04",
+      "adoption_rate": 0.12,
+      "roi_cumulative": 21497,
+      "fte_hours_saved": 35,
+      "error_rate": 0.067,
+      "patient_outcomes_delta": -0.001,
+      "user_satisfaction": 2.8
+    },
+    {
+      "initiative_id": "init-003",
+      "month": "2025-05",
+      "adoption_rate": 0.17,
+      "roi_cumulative": 60080,
+      "fte_hours_saved": 66,
+      "error_rate": 0.062,
+      "patient_outcomes_delta": 0.003,
+      "user_satisfaction": 3.3
+    },
+    {
+      "initiative_id": "init-003",
+      "month": "2025-06",
+      "adoption_rate": 0.17,
+      "roi_cumulative": 79643,
+      "fte_hours_saved": 49,
+      "error_rate": 0.071,
+      "patient_outcomes_delta": 0.006,
+      "user_satisfaction": 3.1
+    },
+    {
+      "initiative_id": "init-003",
+      "month": "2025-07",
+      "adoption_rate": 0.27,
+      "roi_cumulative": 198425,
+      "fte_hours_saved": 88,
+      "error_rate": 0.06,
+      "patient_outcomes_delta": 0.036,
+      "user_satisfaction": 3.6
+    },
+    {
+      "initiative_id": "init-003",
+      "month": "2025-08",
+      "adoption_rate": 0.29,
+      "roi_cumulative": 273639,
+      "fte_hours_saved": 100,
+      "error_rate": 0.061,
+      "patient_outcomes_delta": 0.042,
+      "user_satisfaction": 3.2
+    },
+    {
+      "initiative_id": "init-003",
+      "month": "2025-09",
+      "adoption_rate": 0.27,
+      "roi_cumulative": 290349,
+      "fte_hours_saved": 98,
+      "error_rate": 0.048,
+      "patient_outcomes_delta": 0.03,
+      "user_satisfaction": 3.7
+    },
+    {
+      "initiative_id": "init-003",
+      "month": "2025-10",
+      "adoption_rate": 0.31,
+      "roi_cumulative": 389600,
+      "fte_hours_saved": 118,
+      "error_rate": 0.056,
+      "patient_outcomes_delta": 0.021,
+      "user_satisfaction": 3.5
+    },
+    {
+      "initiative_id": "init-003",
+      "month": "2025-11",
+      "adoption_rate": 0.39,
+      "roi_cumulative": 580021,
+      "fte_hours_saved": 129,
+      "error_rate": 0.037,
+      "patient_outcomes_delta": 0.028,
+      "user_satisfaction": 3.6
+    },
+    {
+      "initiative_id": "init-003",
+      "month": "2025-12",
+      "adoption_rate": 0.44,
+      "roi_cumulative": 749272,
+      "fte_hours_saved": 152,
+      "error_rate": 0.038,
+      "patient_outcomes_delta": 0.058,
+      "user_satisfaction": 3.4
+    },
+    {
+      "initiative_id": "init-003",
+      "month": "2026-01",
+      "adoption_rate": 0.53,
+      "roi_cumulative": 1026302,
+      "fte_hours_saved": 193,
+      "error_rate": 0.026,
+      "patient_outcomes_delta": 0.053,
+      "user_satisfaction": 3.8
+    },
+    {
+      "initiative_id": "init-003",
+      "month": "2026-02",
+      "adoption_rate": 0.47,
+      "roi_cumulative": 972104,
+      "fte_hours_saved": 157,
+      "error_rate": 0.039,
+      "patient_outcomes_delta": 0.064,
+      "user_satisfaction": 3.6
+    },
+    {
+      "initiative_id": "init-004",
+      "month": "2025-03",
+      "adoption_rate": 0.47,
+      "roi_cumulative": 53076,
+      "fte_hours_saved": 112,
+      "error_rate": 0.033,
+      "patient_outcomes_delta": 0.026,
+      "user_satisfaction": 3.8
+    },
+    {
+      "initiative_id": "init-004",
+      "month": "2025-04",
+      "adoption_rate": 0.49,
+      "roi_cumulative": 113598,
+      "fte_hours_saved": 118,
+      "error_rate": 0.04,
+      "patient_outcomes_delta": 0.017,
+      "user_satisfaction": 3.5
+    },
+    {
+      "initiative_id": "init-004",
+      "month": "2025-05",
+      "adoption_rate": 0.55,
+      "roi_cumulative": 194551,
+      "fte_hours_saved": 138,
+      "error_rate": 0.032,
+      "patient_outcomes_delta": 0.058,
+      "user_satisfaction": 3.8
+    },
+    {
+      "initiative_id": "init-004",
+      "month": "2025-06",
+      "adoption_rate": 0.59,
+      "roi_cumulative": 286672,
+      "fte_hours_saved": 143,
+      "error_rate": 0.031,
+      "patient_outcomes_delta": 0.043,
+      "user_satisfaction": 3.9
+    },
+    {
+      "initiative_id": "init-004",
+      "month": "2025-07",
+      "adoption_rate": 0.63,
+      "roi_cumulative": 389342,
+      "fte_hours_saved": 161,
+      "error_rate": 0.025,
+      "patient_outcomes_delta": 0.062,
+      "user_satisfaction": 3.8
+    },
+    {
+      "initiative_id": "init-004",
+      "month": "2025-08",
+      "adoption_rate": 0.66,
+      "roi_cumulative": 497860,
+      "fte_hours_saved": 181,
+      "error_rate": 0.023,
+      "patient_outcomes_delta": 0.053,
+      "user_satisfaction": 4.1
+    },
+    {
+      "initiative_id": "init-004",
+      "month": "2025-09",
+      "adoption_rate": 0.68,
+      "roi_cumulative": 595415,
+      "fte_hours_saved": 179,
+      "error_rate": 0.024,
+      "patient_outcomes_delta": 0.069,
+      "user_satisfaction": 3.9
+    },
+    {
+      "initiative_id": "init-004",
+      "month": "2025-10",
+      "adoption_rate": 0.77,
+      "roi_cumulative": 794363,
+      "fte_hours_saved": 205,
+      "error_rate": 0.018,
+      "patient_outcomes_delta": 0.091,
+      "user_satisfaction": 4.3
+    },
+    {
+      "initiative_id": "init-004",
+      "month": "2025-11",
+      "adoption_rate": 0.85,
+      "roi_cumulative": 1004654,
+      "fte_hours_saved": 220,
+      "error_rate": 0.015,
+      "patient_outcomes_delta": 0.078,
+      "user_satisfaction": 4.3
+    },
+    {
+      "initiative_id": "init-004",
+      "month": "2025-12",
+      "adoption_rate": 0.84,
+      "roi_cumulative": 1098026,
+      "fte_hours_saved": 226,
+      "error_rate": 0.015,
+      "patient_outcomes_delta": 0.093,
+      "user_satisfaction": 4.4
+    },
+    {
+      "initiative_id": "init-004",
+      "month": "2026-01",
+      "adoption_rate": 0.95,
+      "roi_cumulative": 1392263,
+      "fte_hours_saved": 237,
+      "error_rate": 0.017,
+      "patient_outcomes_delta": 0.079,
+      "user_satisfaction": 4.3
+    },
+    {
+      "initiative_id": "init-004",
+      "month": "2026-02",
+      "adoption_rate": 0.91,
+      "roi_cumulative": 1451051,
+      "fte_hours_saved": 242,
+      "error_rate": 0.007,
+      "patient_outcomes_delta": 0.091,
+      "user_satisfaction": 4.4
+    },
+    {
+      "initiative_id": "init-005",
+      "month": "2025-03",
+      "adoption_rate": 0.45,
+      "roi_cumulative": 30583,
+      "fte_hours_saved": 83,
+      "error_rate": 0.033,
+      "patient_outcomes_delta": 0.042,
+      "user_satisfaction": 3.7
+    },
+    {
+      "initiative_id": "init-005",
+      "month": "2025-04",
+      "adoption_rate": 0.5,
+      "roi_cumulative": 75565,
+      "fte_hours_saved": 100,
+      "error_rate": 0.036,
+      "patient_outcomes_delta": 0.019,
+      "user_satisfaction": 3.5
+    },
+    {
+      "initiative_id": "init-005",
+      "month": "2025-05",
+      "adoption_rate": 0.52,
+      "roi_cumulative": 124121,
+      "fte_hours_saved": 94,
+      "error_rate": 0.036,
+      "patient_outcomes_delta": 0.028,
+      "user_satisfaction": 3.6
+    },
+    {
+      "initiative_id": "init-005",
+      "month": "2025-06",
+      "adoption_rate": 0.54,
+      "roi_cumulative": 181931,
+      "fte_hours_saved": 115,
+      "error_rate": 0.034,
+      "patient_outcomes_delta": 0.043,
+      "user_satisfaction": 3.9
+    },
+    {
+      "initiative_id": "init-005",
+      "month": "2025-07",
+      "adoption_rate": 0.59,
+      "roi_cumulative": 268859,
+      "fte_hours_saved": 115,
+      "error_rate": 0.031,
+      "patient_outcomes_delta": 0.072,
+      "user_satisfaction": 4.0
+    },
+    {
+      "initiative_id": "init-005",
+      "month": "2025-08",
+      "adoption_rate": 0.71,
+      "roi_cumulative": 438188,
+      "fte_hours_saved": 132,
+      "error_rate": 0.022,
+      "patient_outcomes_delta": 0.077,
+      "user_satisfaction": 4.1
+    },
+    {
+      "initiative_id": "init-005",
+      "month": "2025-09",
+      "adoption_rate": 0.71,
+      "roi_cumulative": 509926,
+      "fte_hours_saved": 139,
+      "error_rate": 0.02,
+      "patient_outcomes_delta": 0.078,
+      "user_satisfaction": 3.9
+    },
+    {
+      "initiative_id": "init-005",
+      "month": "2025-10",
+      "adoption_rate": 0.8,
+      "roi_cumulative": 702215,
+      "fte_hours_saved": 165,
+      "error_rate": 0.017,
+      "patient_outcomes_delta": 0.086,
+      "user_satisfaction": 4.2
+    },
+    {
+      "initiative_id": "init-005",
+      "month": "2025-11",
+      "adoption_rate": 0.79,
+      "roi_cumulative": 774102,
+      "fte_hours_saved": 155,
+      "error_rate": 0.015,
+      "patient_outcomes_delta": 0.086,
+      "user_satisfaction": 4.2
+    },
+    {
+      "initiative_id": "init-005",
+      "month": "2025-12",
+      "adoption_rate": 0.84,
+      "roi_cumulative": 930272,
+      "fte_hours_saved": 159,
+      "error_rate": 0.02,
+      "patient_outcomes_delta": 0.078,
+      "user_satisfaction": 4.4
+    },
+    {
+      "initiative_id": "init-005",
+      "month": "2026-01",
+      "adoption_rate": 0.89,
+      "roi_cumulative": 1126869,
+      "fte_hours_saved": 185,
+      "error_rate": 0.011,
+      "patient_outcomes_delta": 0.074,
+      "user_satisfaction": 4.6
+    },
+    {
+      "initiative_id": "init-005",
+      "month": "2026-02",
+      "adoption_rate": 0.93,
+      "roi_cumulative": 1291686,
+      "fte_hours_saved": 193,
+      "error_rate": 0.015,
+      "patient_outcomes_delta": 0.091,
+      "user_satisfaction": 4.3
+    },
+    {
+      "initiative_id": "init-006",
+      "month": "2025-03",
+      "adoption_rate": 0.46,
+      "roi_cumulative": 107573,
+      "fte_hours_saved": 139,
+      "error_rate": 0.04,
+      "patient_outcomes_delta": 0.019,
+      "user_satisfaction": 3.5
+    },
+    {
+      "initiative_id": "init-006",
+      "month": "2025-04",
+      "adoption_rate": 0.48,
+      "roi_cumulative": 226670,
+      "fte_hours_saved": 154,
+      "error_rate": 0.037,
+      "patient_outcomes_delta": 0.036,
+      "user_satisfaction": 3.5
+    },
+    {
+      "initiative_id": "init-006",
+      "month": "2025-05",
+      "adoption_rate": 0.55,
+      "roi_cumulative": 400769,
+      "fte_hours_saved": 177,
+      "error_rate": 0.034,
+      "patient_outcomes_delta": 0.056,
+      "user_satisfaction": 3.8
+    },
+    {
+      "initiative_id": "init-006",
+      "month": "2025-06",
+      "adoption_rate": 0.56,
+      "roi_cumulative": 545052,
+      "fte_hours_saved": 185,
+      "error_rate": 0.033,
+      "patient_outcomes_delta": 0.039,
+      "user_satisfaction": 3.7
+    },
+    {
+      "initiative_id": "init-006",
+      "month": "2025-07",
+      "adoption_rate": 0.66,
+      "roi_cumulative": 814926,
+      "fte_hours_saved": 217,
+      "error_rate": 0.029,
+      "patient_outcomes_delta": 0.052,
+      "user_satisfaction": 3.9
+    },
+    {
+      "initiative_id": "init-006",
+      "month": "2025-08",
+      "adoption_rate": 0.65,
+      "roi_cumulative": 958579,
+      "fte_hours_saved": 209,
+      "error_rate": 0.028,
+      "patient_outcomes_delta": 0.078,
+      "user_satisfaction": 4.1
+    },
+    {
+      "initiative_id": "init-006",
+      "month": "2025-09",
+      "adoption_rate": 0.74,
+      "roi_cumulative": 1297533,
+      "fte_hours_saved": 232,
+      "error_rate": 0.023,
+      "patient_outcomes_delta": 0.072,
+      "user_satisfaction": 4.0
+    },
+    {
+      "initiative_id": "init-006",
+      "month": "2025-10",
+      "adoption_rate": 0.8,
+      "roi_cumulative": 1622953,
+      "fte_hours_saved": 249,
+      "error_rate": 0.022,
+      "patient_outcomes_delta": 0.062,
+      "user_satisfaction": 4.0
+    },
+    {
+      "initiative_id": "init-006",
+      "month": "2025-11",
+      "adoption_rate": 0.76,
+      "roi_cumulative": 1740228,
+      "fte_hours_saved": 239,
+      "error_rate": 0.022,
+      "patient_outcomes_delta": 0.084,
+      "user_satisfaction": 4.4
+    },
+    {
+      "initiative_id": "init-006",
+      "month": "2025-12",
+      "adoption_rate": 0.85,
+      "roi_cumulative": 2185562,
+      "fte_hours_saved": 280,
+      "error_rate": 0.016,
+      "patient_outcomes_delta": 0.095,
+      "user_satisfaction": 4.3
+    },
+    {
+      "initiative_id": "init-006",
+      "month": "2026-01",
+      "adoption_rate": 0.89,
+      "roi_cumulative": 2529586,
+      "fte_hours_saved": 277,
+      "error_rate": 0.014,
+      "patient_outcomes_delta": 0.074,
+      "user_satisfaction": 4.5
+    },
+    {
+      "initiative_id": "init-006",
+      "month": "2026-02",
+      "adoption_rate": 0.95,
+      "roi_cumulative": 2949500,
+      "fte_hours_saved": 293,
+      "error_rate": 0.013,
+      "patient_outcomes_delta": 0.089,
+      "user_satisfaction": 4.6
+    },
+    {
+      "initiative_id": "init-007",
+      "month": "2025-03",
+      "adoption_rate": 0.16,
+      "roi_cumulative": -9718,
+      "fte_hours_saved": 33,
+      "error_rate": 0.065,
+      "patient_outcomes_delta": 0.005,
+      "user_satisfaction": 2.7
+    },
+    {
+      "initiative_id": "init-007",
+      "month": "2025-04",
+      "adoption_rate": 0.17,
+      "roi_cumulative": -18946,
+      "fte_hours_saved": 26,
+      "error_rate": 0.058,
+      "patient_outcomes_delta": 0.006,
+      "user_satisfaction": 2.7
+    },
+    {
+      "initiative_id": "init-007",
+      "month": "2025-05",
+      "adoption_rate": 0.12,
+      "roi_cumulative": -32977,
+      "fte_hours_saved": 18,
+      "error_rate": 0.061,
+      "patient_outcomes_delta": 0.003,
+      "user_satisfaction": 2.5
+    },
+    {
+      "initiative_id": "init-007",
+      "month": "2025-06",
+      "adoption_rate": 0.16,
+      "roi_cumulative": -38549,
+      "fte_hours_saved": 28,
+      "error_rate": 0.066,
+      "patient_outcomes_delta": 0.008,
+      "user_satisfaction": 2.4
+    },
+    {
+      "initiative_id": "init-007",
+      "month": "2025-07",
+      "adoption_rate": 0.17,
+      "roi_cumulative": -45988,
+      "fte_hours_saved": 38,
+      "error_rate": 0.078,
+      "patient_outcomes_delta": 0.0,
+      "user_satisfaction": 2.7
+    },
+    {
+      "initiative_id": "init-007",
+      "month": "2025-08",
+      "adoption_rate": 0.2,
+      "roi_cumulative": -49504,
+      "fte_hours_saved": 40,
+      "error_rate": 0.05,
+      "patient_outcomes_delta": 0.007,
+      "user_satisfaction": 2.6
+    },
+    {
+      "initiative_id": "init-007",
+      "month": "2025-09",
+      "adoption_rate": 0.24,
+      "roi_cumulative": -48240,
+      "fte_hours_saved": 45,
+      "error_rate": 0.066,
+      "patient_outcomes_delta": 0.015,
+      "user_satisfaction": 2.6
+    },
+    {
+      "initiative_id": "init-007",
+      "month": "2025-10",
+      "adoption_rate": 0.26,
+      "roi_cumulative": -50559,
+      "fte_hours_saved": 50,
+      "error_rate": 0.057,
+      "patient_outcomes_delta": 0.009,
+      "user_satisfaction": 2.2
+    },
+    {
+      "initiative_id": "init-007",
+      "month": "2025-11",
+      "adoption_rate": 0.22,
+      "roi_cumulative": -70143,
+      "fte_hours_saved": 39,
+      "error_rate": 0.072,
+      "patient_outcomes_delta": 0.017,
+      "user_satisfaction": 2.6
+    },
+    {
+      "initiative_id": "init-007",
+      "month": "2025-12",
+      "adoption_rate": 0.29,
+      "roi_cumulative": -51963,
+      "fte_hours_saved": 58,
+      "error_rate": 0.051,
+      "patient_outcomes_delta": 0.008,
+      "user_satisfaction": 2.4
+    },
+    {
+      "initiative_id": "init-007",
+      "month": "2026-01",
+      "adoption_rate": 0.21,
+      "roi_cumulative": -87921,
+      "fte_hours_saved": 46,
+      "error_rate": 0.063,
+      "patient_outcomes_delta": 0.017,
+      "user_satisfaction": 2.1
+    },
+    {
+      "initiative_id": "init-007",
+      "month": "2026-02",
+      "adoption_rate": 0.25,
+      "roi_cumulative": -81413,
+      "fte_hours_saved": 43,
+      "error_rate": 0.056,
+      "patient_outcomes_delta": 0.007,
+      "user_satisfaction": 2.4
+    },
+    {
+      "initiative_id": "init-008",
+      "month": "2025-03",
+      "adoption_rate": 0.04,
+      "roi_cumulative": -32390,
+      "fte_hours_saved": 22,
+      "error_rate": 0.079,
+      "patient_outcomes_delta": 0.016,
+      "user_satisfaction": 2.9
+    },
+    {
+      "initiative_id": "init-008",
+      "month": "2025-04",
+      "adoption_rate": 0.14,
+      "roi_cumulative": 13102,
+      "fte_hours_saved": 58,
+      "error_rate": 0.065,
+      "patient_outcomes_delta": 0.021,
+      "user_satisfaction": 3.3
+    },
+    {
+      "initiative_id": "init-008",
+      "month": "2025-05",
+      "adoption_rate": 0.11,
+      "roi_cumulative": -19877,
+      "fte_hours_saved": 38,
+      "error_rate": 0.077,
+      "patient_outcomes_delta": 0.004,
+      "user_satisfaction": 2.9
+    },
+    {
+      "initiative_id": "init-008",
+      "month": "2025-06",
+      "adoption_rate": 0.18,
+      "roi_cumulative": 76739,
+      "fte_hours_saved": 72,
+      "error_rate": 0.061,
+      "patient_outcomes_delta": 0.032,
+      "user_satisfaction": 3.0
+    },
+    {
+      "initiative_id": "init-008",
+      "month": "2025-07",
+      "adoption_rate": 0.27,
+      "roi_cumulative": 270133,
+      "fte_hours_saved": 117,
+      "error_rate": 0.054,
+      "patient_outcomes_delta": 0.035,
+      "user_satisfaction": 3.2
+    },
+    {
+      "initiative_id": "init-008",
+      "month": "2025-08",
+      "adoption_rate": 0.31,
+      "roi_cumulative": 418093,
+      "fte_hours_saved": 116,
+      "error_rate": 0.061,
+      "patient_outcomes_delta": 0.033,
+      "user_satisfaction": 3.1
+    },
+    {
+      "initiative_id": "init-008",
+      "month": "2025-09",
+      "adoption_rate": 0.33,
+      "roi_cumulative": 546728,
+      "fte_hours_saved": 133,
+      "error_rate": 0.042,
+      "patient_outcomes_delta": 0.039,
+      "user_satisfaction": 3.2
+    },
+    {
+      "initiative_id": "init-008",
+      "month": "2025-10",
+      "adoption_rate": 0.36,
+      "roi_cumulative": 707685,
+      "fte_hours_saved": 148,
+      "error_rate": 0.039,
+      "patient_outcomes_delta": 0.055,
+      "user_satisfaction": 3.6
+    },
+    {
+      "initiative_id": "init-008",
+      "month": "2025-11",
+      "adoption_rate": 0.45,
+      "roi_cumulative": 1123175,
+      "fte_hours_saved": 175,
+      "error_rate": 0.041,
+      "patient_outcomes_delta": 0.049,
+      "user_satisfaction": 3.9
+    },
+    {
+      "initiative_id": "init-008",
+      "month": "2025-12",
+      "adoption_rate": 0.42,
+      "roi_cumulative": 1129313,
+      "fte_hours_saved": 175,
+      "error_rate": 0.044,
+      "patient_outcomes_delta": 0.042,
+      "user_satisfaction": 3.9
+    },
+    {
+      "initiative_id": "init-008",
+      "month": "2026-01",
+      "adoption_rate": 0.51,
+      "roi_cumulative": 1594663,
+      "fte_hours_saved": 202,
+      "error_rate": 0.041,
+      "patient_outcomes_delta": 0.06,
+      "user_satisfaction": 3.5
+    },
+    {
+      "initiative_id": "init-008",
+      "month": "2026-02",
+      "adoption_rate": 0.58,
+      "roi_cumulative": 2104215,
+      "fte_hours_saved": 230,
+      "error_rate": 0.035,
+      "patient_outcomes_delta": 0.053,
+      "user_satisfaction": 3.9
+    },
+    {
+      "initiative_id": "init-009",
+      "month": "2025-03",
+      "adoption_rate": 0.47,
+      "roi_cumulative": 152484,
+      "fte_hours_saved": 978,
+      "error_rate": 0.038,
+      "patient_outcomes_delta": 0.016,
+      "user_satisfaction": 3.6
+    },
+    {
+      "initiative_id": "init-009",
+      "month": "2025-04",
+      "adoption_rate": 0.51,
+      "roi_cumulative": 355981,
+      "fte_hours_saved": 1070,
+      "error_rate": 0.038,
+      "patient_outcomes_delta": 0.017,
+      "user_satisfaction": 3.6
+    },
+    {
+      "initiative_id": "init-009",
+      "month": "2025-05",
+      "adoption_rate": 0.56,
+      "roi_cumulative": 608478,
+      "fte_hours_saved": 1156,
+      "error_rate": 0.034,
+      "patient_outcomes_delta": 0.035,
+      "user_satisfaction": 3.8
+    },
+    {
+      "initiative_id": "init-009",
+      "month": "2025-06",
+      "adoption_rate": 0.57,
+      "roi_cumulative": 836307,
+      "fte_hours_saved": 1187,
+      "error_rate": 0.028,
+      "patient_outcomes_delta": 0.055,
+      "user_satisfaction": 3.7
+    },
+    {
+      "initiative_id": "init-009",
+      "month": "2025-07",
+      "adoption_rate": 0.6,
+      "roi_cumulative": 1149078,
+      "fte_hours_saved": 1249,
+      "error_rate": 0.03,
+      "patient_outcomes_delta": 0.046,
+      "user_satisfaction": 4.0
+    },
+    {
+      "initiative_id": "init-009",
+      "month": "2025-08",
+      "adoption_rate": 0.72,
+      "roi_cumulative": 1772548,
+      "fte_hours_saved": 1492,
+      "error_rate": 0.022,
+      "patient_outcomes_delta": 0.07,
+      "user_satisfaction": 3.9
+    },
+    {
+      "initiative_id": "init-009",
+      "month": "2025-09",
+      "adoption_rate": 0.73,
+      "roi_cumulative": 2106466,
+      "fte_hours_saved": 1523,
+      "error_rate": 0.023,
+      "patient_outcomes_delta": 0.086,
+      "user_satisfaction": 4.2
+    },
+    {
+      "initiative_id": "init-009",
+      "month": "2025-10",
+      "adoption_rate": 0.75,
+      "roi_cumulative": 2482187,
+      "fte_hours_saved": 1553,
+      "error_rate": 0.017,
+      "patient_outcomes_delta": 0.054,
+      "user_satisfaction": 4.2
+    },
+    {
+      "initiative_id": "init-009",
+      "month": "2025-11",
+      "adoption_rate": 0.79,
+      "roi_cumulative": 3015023,
+      "fte_hours_saved": 1634,
+      "error_rate": 0.018,
+      "patient_outcomes_delta": 0.088,
+      "user_satisfaction": 4.1
+    },
+    {
+      "initiative_id": "init-009",
+      "month": "2025-12",
+      "adoption_rate": 0.9,
+      "roi_cumulative": 3946433,
+      "fte_hours_saved": 1866,
+      "error_rate": 0.011,
+      "patient_outcomes_delta": 0.067,
+      "user_satisfaction": 4.2
+    },
+    {
+      "initiative_id": "init-009",
+      "month": "2026-01",
+      "adoption_rate": 0.9,
+      "roi_cumulative": 4383829,
+      "fte_hours_saved": 1876,
+      "error_rate": 0.009,
+      "patient_outcomes_delta": 0.075,
+      "user_satisfaction": 4.6
+    },
+    {
+      "initiative_id": "init-009",
+      "month": "2026-02",
+      "adoption_rate": 0.95,
+      "roi_cumulative": 5093355,
+      "fte_hours_saved": 1963,
+      "error_rate": 0.009,
+      "patient_outcomes_delta": 0.083,
+      "user_satisfaction": 4.6
+    },
+    {
+      "initiative_id": "init-010",
+      "month": "2025-03",
+      "adoption_rate": 0.44,
+      "roi_cumulative": 195286,
+      "fte_hours_saved": 691,
+      "error_rate": 0.035,
+      "patient_outcomes_delta": 0.03,
+      "user_satisfaction": 3.6
+    },
+    {
+      "initiative_id": "init-010",
+      "month": "2025-04",
+      "adoption_rate": 0.5,
+      "roi_cumulative": 471274,
+      "fte_hours_saved": 768,
+      "error_rate": 0.036,
+      "patient_outcomes_delta": 0.043,
+      "user_satisfaction": 3.8
+    },
+    {
+      "initiative_id": "init-010",
+      "month": "2025-05",
+      "adoption_rate": 0.51,
+      "roi_cumulative": 727385,
+      "fte_hours_saved": 788,
+      "error_rate": 0.03,
+      "patient_outcomes_delta": 0.023,
+      "user_satisfaction": 3.6
+    },
+    {
+      "initiative_id": "init-010",
+      "month": "2025-06",
+      "adoption_rate": 0.59,
+      "roi_cumulative": 1194557,
+      "fte_hours_saved": 913,
+      "error_rate": 0.025,
+      "patient_outcomes_delta": 0.045,
+      "user_satisfaction": 3.9
+    },
+    {
+      "initiative_id": "init-010",
+      "month": "2025-07",
+      "adoption_rate": 0.61,
+      "roi_cumulative": 1562357,
+      "fte_hours_saved": 945,
+      "error_rate": 0.025,
+      "patient_outcomes_delta": 0.045,
+      "user_satisfaction": 4.1
+    },
+    {
+      "initiative_id": "init-010",
+      "month": "2025-08",
+      "adoption_rate": 0.63,
+      "roi_cumulative": 1974895,
+      "fte_hours_saved": 983,
+      "error_rate": 0.029,
+      "patient_outcomes_delta": 0.072,
+      "user_satisfaction": 4.1
+    },
+    {
+      "initiative_id": "init-010",
+      "month": "2025-09",
+      "adoption_rate": 0.74,
+      "roi_cumulative": 2817729,
+      "fte_hours_saved": 1145,
+      "error_rate": 0.022,
+      "patient_outcomes_delta": 0.068,
+      "user_satisfaction": 4.1
+    },
+    {
+      "initiative_id": "init-010",
+      "month": "2025-10",
+      "adoption_rate": 0.81,
+      "roi_cumulative": 3615377,
+      "fte_hours_saved": 1253,
+      "error_rate": 0.016,
+      "patient_outcomes_delta": 0.06,
+      "user_satisfaction": 4.1
+    },
+    {
+      "initiative_id": "init-010",
+      "month": "2025-11",
+      "adoption_rate": 0.84,
+      "roi_cumulative": 4255593,
+      "fte_hours_saved": 1314,
+      "error_rate": 0.022,
+      "patient_outcomes_delta": 0.078,
+      "user_satisfaction": 4.2
+    },
+    {
+      "initiative_id": "init-010",
+      "month": "2025-12",
+      "adoption_rate": 0.84,
+      "roi_cumulative": 4737863,
+      "fte_hours_saved": 1310,
+      "error_rate": 0.019,
+      "patient_outcomes_delta": 0.087,
+      "user_satisfaction": 4.3
+    },
+    {
+      "initiative_id": "init-010",
+      "month": "2026-01",
+      "adoption_rate": 0.86,
+      "roi_cumulative": 5392356,
+      "fte_hours_saved": 1336,
+      "error_rate": 0.016,
+      "patient_outcomes_delta": 0.103,
+      "user_satisfaction": 4.5
+    },
+    {
+      "initiative_id": "init-010",
+      "month": "2026-02",
+      "adoption_rate": 0.9,
+      "roi_cumulative": 6221726,
+      "fte_hours_saved": 1405,
+      "error_rate": 0.015,
+      "patient_outcomes_delta": 0.113,
+      "user_satisfaction": 4.5
+    },
+    {
+      "initiative_id": "init-011",
+      "month": "2025-03",
+      "adoption_rate": 0.3,
+      "roi_cumulative": 22168,
+      "fte_hours_saved": 836,
+      "error_rate": 0.073,
+      "patient_outcomes_delta": 0.02,
+      "user_satisfaction": 3.2
+    },
+    {
+      "initiative_id": "init-011",
+      "month": "2025-04",
+      "adoption_rate": 0.34,
+      "roi_cumulative": 63123,
+      "fte_hours_saved": 940,
+      "error_rate": 0.07,
+      "patient_outcomes_delta": 0.033,
+      "user_satisfaction": 3.2
+    },
+    {
+      "initiative_id": "init-011",
+      "month": "2025-05",
+      "adoption_rate": 0.34,
+      "roi_cumulative": 97782,
+      "fte_hours_saved": 959,
+      "error_rate": 0.058,
+      "patient_outcomes_delta": 0.024,
+      "user_satisfaction": 3.1
+    },
+    {
+      "initiative_id": "init-011",
+      "month": "2025-06",
+      "adoption_rate": 0.36,
+      "roi_cumulative": 151205,
+      "fte_hours_saved": 1014,
+      "error_rate": 0.071,
+      "patient_outcomes_delta": 0.06,
+      "user_satisfaction": 3.0
+    },
+    {
+      "initiative_id": "init-011",
+      "month": "2025-07",
+      "adoption_rate": 0.49,
+      "roi_cumulative": 340465,
+      "fte_hours_saved": 1367,
+      "error_rate": 0.057,
+      "patient_outcomes_delta": 0.041,
+      "user_satisfaction": 3.3
+    },
+    {
+      "initiative_id": "init-011",
+      "month": "2025-08",
+      "adoption_rate": 0.53,
+      "roi_cumulative": 464684,
+      "fte_hours_saved": 1481,
+      "error_rate": 0.054,
+      "patient_outcomes_delta": 0.042,
+      "user_satisfaction": 3.3
+    },
+    {
+      "initiative_id": "init-011",
+      "month": "2025-09",
+      "adoption_rate": 0.51,
+      "roi_cumulative": 520913,
+      "fte_hours_saved": 1435,
+      "error_rate": 0.05,
+      "patient_outcomes_delta": 0.075,
+      "user_satisfaction": 3.2
+    },
+    {
+      "initiative_id": "init-011",
+      "month": "2025-10",
+      "adoption_rate": 0.65,
+      "roi_cumulative": 854808,
+      "fte_hours_saved": 1821,
+      "error_rate": 0.053,
+      "patient_outcomes_delta": 0.082,
+      "user_satisfaction": 3.4
+    },
+    {
+      "initiative_id": "init-011",
+      "month": "2025-11",
+      "adoption_rate": 0.6,
+      "roi_cumulative": 861724,
+      "fte_hours_saved": 1686,
+      "error_rate": 0.034,
+      "patient_outcomes_delta": 0.1,
+      "user_satisfaction": 3.8
+    },
+    {
+      "initiative_id": "init-011",
+      "month": "2025-12",
+      "adoption_rate": 0.7,
+      "roi_cumulative": 1186516,
+      "fte_hours_saved": 1942,
+      "error_rate": 0.041,
+      "patient_outcomes_delta": 0.073,
+      "user_satisfaction": 3.9
+    },
+    {
+      "initiative_id": "init-011",
+      "month": "2026-01",
+      "adoption_rate": 0.73,
+      "roi_cumulative": 1393003,
+      "fte_hours_saved": 2039,
+      "error_rate": 0.032,
+      "patient_outcomes_delta": 0.093,
+      "user_satisfaction": 3.7
+    },
+    {
+      "initiative_id": "init-011",
+      "month": "2026-02",
+      "adoption_rate": 0.8,
+      "roi_cumulative": 1712468,
+      "fte_hours_saved": 2221,
+      "error_rate": 0.028,
+      "patient_outcomes_delta": 0.117,
+      "user_satisfaction": 3.8
+    },
+    {
+      "initiative_id": "init-012",
+      "month": "2025-03",
+      "adoption_rate": 0.48,
+      "roi_cumulative": 197874,
+      "fte_hours_saved": 968,
+      "error_rate": 0.038,
+      "patient_outcomes_delta": 0.02,
+      "user_satisfaction": 3.6
+    },
+    {
+      "initiative_id": "init-012",
+      "month": "2025-04",
+      "adoption_rate": 0.5,
+      "roi_cumulative": 424186,
+      "fte_hours_saved": 996,
+      "error_rate": 0.039,
+      "patient_outcomes_delta": 0.048,
+      "user_satisfaction": 3.9
+    },
+    {
+      "initiative_id": "init-012",
+      "month": "2025-05",
+      "adoption_rate": 0.51,
+      "roi_cumulative": 684314,
+      "fte_hours_saved": 1024,
+      "error_rate": 0.03,
+      "patient_outcomes_delta": 0.051,
+      "user_satisfaction": 3.6
+    },
+    {
+      "initiative_id": "init-012",
+      "month": "2025-06",
+      "adoption_rate": 0.61,
+      "roi_cumulative": 1314182,
+      "fte_hours_saved": 1217,
+      "error_rate": 0.029,
+      "patient_outcomes_delta": 0.053,
+      "user_satisfaction": 4.0
+    },
+    {
+      "initiative_id": "init-012",
+      "month": "2025-07",
+      "adoption_rate": 0.68,
+      "roi_cumulative": 2004419,
+      "fte_hours_saved": 1359,
+      "error_rate": 0.032,
+      "patient_outcomes_delta": 0.038,
+      "user_satisfaction": 4.1
+    },
+    {
+      "initiative_id": "init-012",
+      "month": "2025-08",
+      "adoption_rate": 0.66,
+      "roi_cumulative": 2286246,
+      "fte_hours_saved": 1309,
+      "error_rate": 0.029,
+      "patient_outcomes_delta": 0.058,
+      "user_satisfaction": 4.0
+    },
+    {
+      "initiative_id": "init-012",
+      "month": "2025-09",
+      "adoption_rate": 0.72,
+      "roi_cumulative": 3092586,
+      "fte_hours_saved": 1427,
+      "error_rate": 0.022,
+      "patient_outcomes_delta": 0.073,
+      "user_satisfaction": 3.9
+    },
+    {
+      "initiative_id": "init-012",
+      "month": "2025-10",
+      "adoption_rate": 0.76,
+      "roi_cumulative": 3926797,
+      "fte_hours_saved": 1525,
+      "error_rate": 0.018,
+      "patient_outcomes_delta": 0.081,
+      "user_satisfaction": 4.2
+    },
+    {
+      "initiative_id": "init-012",
+      "month": "2025-11",
+      "adoption_rate": 0.85,
+      "roi_cumulative": 5205717,
+      "fte_hours_saved": 1702,
+      "error_rate": 0.016,
+      "patient_outcomes_delta": 0.073,
+      "user_satisfaction": 4.3
+    },
+    {
+      "initiative_id": "init-012",
+      "month": "2025-12",
+      "adoption_rate": 0.88,
+      "roi_cumulative": 6165349,
+      "fte_hours_saved": 1775,
+      "error_rate": 0.01,
+      "patient_outcomes_delta": 0.069,
+      "user_satisfaction": 4.4
+    },
+    {
+      "initiative_id": "init-012",
+      "month": "2026-01",
+      "adoption_rate": 0.95,
+      "roi_cumulative": 7492140,
+      "fte_hours_saved": 1889,
+      "error_rate": 0.015,
+      "patient_outcomes_delta": 0.091,
+      "user_satisfaction": 4.3
+    },
+    {
+      "initiative_id": "init-012",
+      "month": "2026-02",
+      "adoption_rate": 0.95,
+      "roi_cumulative": 8220000,
+      "fte_hours_saved": 1893,
+      "error_rate": 0.009,
+      "patient_outcomes_delta": 0.108,
+      "user_satisfaction": 4.7
+    }
+  ],
+  "risks": [
+    {
+      "initiative_id": "init-001",
+      "risk_type": "technical",
+      "severity": "low",
+      "description": "Vendor API rate limits may constrain peak usage",
+      "mitigation_status": "accepted",
+      "last_reviewed": "2026-01-21"
+    },
+    {
+      "initiative_id": "init-001",
+      "risk_type": "financial",
+      "severity": "medium",
+      "description": "Vendor pricing increase at contract renewal",
+      "mitigation_status": "identified",
+      "last_reviewed": "2026-01-27"
+    },
+    {
+      "initiative_id": "init-001",
+      "risk_type": "data_quality",
+      "severity": "high",
+      "description": "Data bias in training set underrepresents rural populations",
+      "mitigation_status": "accepted",
+      "last_reviewed": "2026-01-03"
+    },
+    {
+      "initiative_id": "init-002",
+      "risk_type": "clinical_safety",
+      "severity": "high",
+      "description": "Alert fatigue risk if false positive rate increases",
+      "mitigation_status": "identified",
+      "last_reviewed": "2026-02-05"
+    },
+    {
+      "initiative_id": "init-003",
+      "risk_type": "adoption",
+      "severity": "high",
+      "description": "Training completion rate below target",
+      "mitigation_status": "identified",
+      "last_reviewed": "2026-01-13"
+    },
+    {
+      "initiative_id": "init-003",
+      "risk_type": "technical",
+      "severity": "critical",
+      "description": "Vendor API rate limits may constrain peak usage",
+      "mitigation_status": "in_progress",
+      "last_reviewed": "2026-02-14"
+    },
+    {
+      "initiative_id": "init-004",
+      "risk_type": "technical",
+      "severity": "medium",
+      "description": "EHR integration latency exceeds acceptable thresholds",
+      "mitigation_status": "mitigated",
+      "last_reviewed": "2026-02-03"
+    },
+    {
+      "initiative_id": "init-004",
+      "risk_type": "regulatory",
+      "severity": "high",
+      "description": "FDA guidance on AI/ML-based SaMD evolving rapidly",
+      "mitigation_status": "identified",
+      "last_reviewed": "2026-01-11"
+    },
+    {
+      "initiative_id": "init-005",
+      "risk_type": "regulatory",
+      "severity": "medium",
+      "description": "State consent laws for AI-assisted diagnosis vary",
+      "mitigation_status": "identified",
+      "last_reviewed": "2026-01-19"
+    },
+    {
+      "initiative_id": "init-005",
+      "risk_type": "data_quality",
+      "severity": "low",
+      "description": "Incomplete historical data limits model training",
+      "mitigation_status": "accepted",
+      "last_reviewed": "2026-01-17"
+    },
+    {
+      "initiative_id": "init-006",
+      "risk_type": "financial",
+      "severity": "medium",
+      "description": "ROI dependent on volume assumptions that may not hold",
+      "mitigation_status": "identified",
+      "last_reviewed": "2026-02-05"
+    },
+    {
+      "initiative_id": "init-006",
+      "risk_type": "adoption",
+      "severity": "medium",
+      "description": "Staff skepticism about AI replacing clinical judgment",
+      "mitigation_status": "mitigated",
+      "last_reviewed": "2026-02-20"
+    },
+    {
+      "initiative_id": "init-006",
+      "risk_type": "clinical_safety",
+      "severity": "high",
+      "description": "Alert fatigue risk if false positive rate increases",
+      "mitigation_status": "accepted",
+      "last_reviewed": "2026-02-24"
+    },
+    {
+      "initiative_id": "init-007",
+      "risk_type": "regulatory",
+      "severity": "medium",
+      "description": "State consent laws for AI-assisted diagnosis vary",
+      "mitigation_status": "identified",
+      "last_reviewed": "2026-01-01"
+    },
+    {
+      "initiative_id": "init-007",
+      "risk_type": "adoption",
+      "severity": "critical",
+      "description": "Physician resistance to AI-generated recommendations",
+      "mitigation_status": "identified",
+      "last_reviewed": "2026-01-25"
+    },
+    {
+      "initiative_id": "init-008",
+      "risk_type": "clinical_safety",
+      "severity": "high",
+      "description": "Clinical validation incomplete for rare conditions",
+      "mitigation_status": "in_progress",
+      "last_reviewed": "2026-02-07"
+    },
+    {
+      "initiative_id": "init-008",
+      "risk_type": "adoption",
+      "severity": "high",
+      "description": "Workflow disruption during transition period",
+      "mitigation_status": "mitigated",
+      "last_reviewed": "2026-02-20"
+    },
+    {
+      "initiative_id": "init-009",
+      "risk_type": "technical",
+      "severity": "low",
+      "description": "EHR integration latency exceeds acceptable thresholds",
+      "mitigation_status": "mitigated",
+      "last_reviewed": "2026-01-08"
+    },
+    {
+      "initiative_id": "init-010",
+      "risk_type": "data_quality",
+      "severity": "high",
+      "description": "Incomplete historical data limits model training",
+      "mitigation_status": "identified",
+      "last_reviewed": "2026-02-16"
+    },
+    {
+      "initiative_id": "init-011",
+      "risk_type": "clinical_safety",
+      "severity": "low",
+      "description": "Potential for missed critical findings during system downtime",
+      "mitigation_status": "accepted",
+      "last_reviewed": "2026-02-26"
+    },
+    {
+      "initiative_id": "init-012",
+      "risk_type": "regulatory",
+      "severity": "high",
+      "description": "State consent laws for AI-assisted diagnosis vary",
+      "mitigation_status": "mitigated",
+      "last_reviewed": "2026-02-12"
+    }
+  ],
+  "projections": {
+    "6_month": [
+      {
+        "initiative_id": "init-001",
+        "projected_roi": 4157492,
+        "projected_adoption": 0.95,
+        "confidence": "high",
+        "key_assumptions": "Patient volume projections hold"
+      },
+      {
+        "initiative_id": "init-002",
+        "projected_roi": 2534084,
+        "projected_adoption": 0.7,
+        "confidence": "medium",
+        "key_assumptions": "Patient volume projections hold"
+      },
+      {
+        "initiative_id": "init-003",
+        "projected_roi": 1656104,
+        "projected_adoption": 0.57,
+        "confidence": "medium",
+        "key_assumptions": "No major EHR system changes"
+      },
+      {
+        "initiative_id": "init-004",
+        "projected_roi": 2376051,
+        "projected_adoption": 0.95,
+        "confidence": "high",
+        "key_assumptions": "IT infrastructure supports scaling"
+      },
+      {
+        "initiative_id": "init-005",
+        "projected_roi": 2266686,
+        "projected_adoption": 0.95,
+        "confidence": "high",
+        "key_assumptions": "Vendor maintains current pricing"
+      },
+      {
+        "initiative_id": "init-006",
+        "projected_roi": 4649500,
+        "projected_adoption": 0.95,
+        "confidence": "high",
+        "key_assumptions": "Regulatory environment remains stable"
+      },
+      {
+        "initiative_id": "init-007",
+        "projected_roi": 154836,
+        "projected_adoption": 0.35,
+        "confidence": "low",
+        "key_assumptions": "Clinical leadership sponsorship continues"
+      },
+      {
+        "initiative_id": "init-008",
+        "projected_roi": 3668215,
+        "projected_adoption": 0.68,
+        "confidence": "medium",
+        "key_assumptions": "Patient volume projections hold"
+      },
+      {
+        "initiative_id": "init-009",
+        "projected_roi": 8493355,
+        "projected_adoption": 0.95,
+        "confidence": "high",
+        "key_assumptions": "Patient volume projections hold"
+      },
+      {
+        "initiative_id": "init-010",
+        "projected_roi": 10421726,
+        "projected_adoption": 0.95,
+        "confidence": "high",
+        "key_assumptions": "Vendor maintains current pricing"
+      },
+      {
+        "initiative_id": "init-011",
+        "projected_roi": 3017468,
+        "projected_adoption": 0.9,
+        "confidence": "medium",
+        "key_assumptions": "Clinical leadership sponsorship continues"
+      },
+      {
+        "initiative_id": "init-012",
+        "projected_roi": 14470000,
+        "projected_adoption": 0.95,
+        "confidence": "high",
+        "key_assumptions": "No major EHR system changes"
+      }
+    ],
+    "12_month": [
+      {
+        "initiative_id": "init-001",
+        "projected_roi": 6257492,
+        "projected_adoption": 0.98,
+        "confidence": "medium",
+        "key_assumptions": "IT infrastructure supports scaling"
+      },
+      {
+        "initiative_id": "init-002",
+        "projected_roi": 3929084,
+        "projected_adoption": 0.8,
+        "confidence": "low",
+        "key_assumptions": "No major EHR system changes"
+      },
+      {
+        "initiative_id": "init-003",
+        "projected_roi": 2580104,
+        "projected_adoption": 0.67,
+        "confidence": "low",
+        "key_assumptions": "No major EHR system changes"
+      },
+      {
+        "initiative_id": "init-004",
+        "projected_roi": 3301051,
+        "projected_adoption": 0.98,
+        "confidence": "medium",
+        "key_assumptions": "Vendor maintains current pricing"
+      },
+      {
+        "initiative_id": "init-005",
+        "projected_roi": 3241686,
+        "projected_adoption": 0.98,
+        "confidence": "medium",
+        "key_assumptions": "Regulatory environment remains stable"
+      },
+      {
+        "initiative_id": "init-006",
+        "projected_roi": 6349500,
+        "projected_adoption": 0.98,
+        "confidence": "medium",
+        "key_assumptions": "Vendor maintains current pricing"
+      },
+      {
+        "initiative_id": "init-007",
+        "projected_roi": 526087,
+        "projected_adoption": 0.45,
+        "confidence": "low",
+        "key_assumptions": "Continued staff engagement and training"
+      },
+      {
+        "initiative_id": "init-008",
+        "projected_roi": 5692215,
+        "projected_adoption": 0.78,
+        "confidence": "low",
+        "key_assumptions": "Continued staff engagement and training"
+      },
+      {
+        "initiative_id": "init-009",
+        "projected_roi": 11893355,
+        "projected_adoption": 0.98,
+        "confidence": "medium",
+        "key_assumptions": "Clinical leadership sponsorship continues"
+      },
+      {
+        "initiative_id": "init-010",
+        "projected_roi": 14621726,
+        "projected_adoption": 0.98,
+        "confidence": "medium",
+        "key_assumptions": "No major EHR system changes"
+      },
+      {
+        "initiative_id": "init-011",
+        "projected_roi": 4612468,
+        "projected_adoption": 0.98,
+        "confidence": "low",
+        "key_assumptions": "Continued staff engagement and training"
+      },
+      {
+        "initiative_id": "init-012",
+        "projected_roi": 20720000,
+        "projected_adoption": 0.98,
+        "confidence": "medium",
+        "key_assumptions": "No major EHR system changes"
+      }
+    ],
+    "3_year": [
+      {
+        "initiative_id": "init-001",
+        "projected_roi": 7290000,
+        "projected_adoption": 0.99,
+        "confidence": "low",
+        "key_assumptions": "Vendor maintains current pricing"
+      },
+      {
+        "initiative_id": "init-002",
+        "projected_roi": 7512000,
+        "projected_adoption": 0.95,
+        "confidence": "low",
+        "key_assumptions": "Vendor maintains current pricing"
+      },
+      {
+        "initiative_id": "init-003",
+        "projected_roi": 5550000,
+        "projected_adoption": 0.82,
+        "confidence": "low",
+        "key_assumptions": "Vendor maintains current pricing"
+      },
+      {
+        "initiative_id": "init-004",
+        "projected_roi": 5157000,
+        "projected_adoption": 0.99,
+        "confidence": "low",
+        "key_assumptions": "No major EHR system changes"
+      },
+      {
+        "initiative_id": "init-005",
+        "projected_roi": 4803000,
+        "projected_adoption": 0.99,
+        "confidence": "low",
+        "key_assumptions": "Continued staff engagement and training"
+      },
+      {
+        "initiative_id": "init-006",
+        "projected_roi": 9738000,
+        "projected_adoption": 0.99,
+        "confidence": "low",
+        "key_assumptions": "Clinical leadership sponsorship continues"
+      },
+      {
+        "initiative_id": "init-007",
+        "projected_roi": 3453000,
+        "projected_adoption": 0.6,
+        "confidence": "low",
+        "key_assumptions": "No major EHR system changes"
+      },
+      {
+        "initiative_id": "init-008",
+        "projected_roi": 11148000,
+        "projected_adoption": 0.93,
+        "confidence": "low",
+        "key_assumptions": "Patient volume projections hold"
+      },
+      {
+        "initiative_id": "init-009",
+        "projected_roi": 16446000,
+        "projected_adoption": 0.99,
+        "confidence": "low",
+        "key_assumptions": "Regulatory environment remains stable"
+      },
+      {
+        "initiative_id": "init-010",
+        "projected_roi": 22032000,
+        "projected_adoption": 0.99,
+        "confidence": "low",
+        "key_assumptions": "Patient volume projections hold"
+      },
+      {
+        "initiative_id": "init-011",
+        "projected_roi": 6894000,
+        "projected_adoption": 0.99,
+        "confidence": "low",
+        "key_assumptions": "Vendor maintains current pricing"
+      },
+      {
+        "initiative_id": "init-012",
+        "projected_roi": 32280000,
+        "projected_adoption": 0.99,
+        "confidence": "low",
+        "key_assumptions": "Patient volume projections hold"
+      }
+    ]
+  },
+  "resource_allocation": [
+    {
+      "initiative_id": "init-001",
+      "data_scientists": 0.5,
+      "engineers": 1.5,
+      "clinical_liaisons": 0.5,
+      "blocked_by": null
+    },
+    {
+      "initiative_id": "init-002",
+      "data_scientists": 1.5,
+      "engineers": 1.0,
+      "clinical_liaisons": 0.5,
+      "blocked_by": null
+    },
+    {
+      "initiative_id": "init-003",
+      "data_scientists": 1.0,
+      "engineers": 1.0,
+      "clinical_liaisons": 0.5,
+      "blocked_by": "init-008"
+    },
+    {
+      "initiative_id": "init-004",
+      "data_scientists": 1.0,
+      "engineers": 1.5,
+      "clinical_liaisons": 0.5,
+      "blocked_by": null
+    },
+    {
+      "initiative_id": "init-005",
+      "data_scientists": 0.5,
+      "engineers": 1.5,
+      "clinical_liaisons": 0.5,
+      "blocked_by": null
+    },
+    {
+      "initiative_id": "init-006",
+      "data_scientists": 0.5,
+      "engineers": 1.5,
+      "clinical_liaisons": 0.5,
+      "blocked_by": null
+    },
+    {
+      "initiative_id": "init-007",
+      "data_scientists": 0.5,
+      "engineers": 0.0,
+      "clinical_liaisons": 0.25,
+      "blocked_by": null
+    },
+    {
+      "initiative_id": "init-008",
+      "data_scientists": 1.0,
+      "engineers": 1.0,
+      "clinical_liaisons": 0.5,
+      "blocked_by": null
+    },
+    {
+      "initiative_id": "init-009",
+      "data_scientists": 0.5,
+      "engineers": 1.5,
+      "clinical_liaisons": 0.5,
+      "blocked_by": null
+    },
+    {
+      "initiative_id": "init-010",
+      "data_scientists": 1.0,
+      "engineers": 1.5,
+      "clinical_liaisons": 0.5,
+      "blocked_by": null
+    },
+    {
+      "initiative_id": "init-011",
+      "data_scientists": 1.5,
+      "engineers": 3.0,
+      "clinical_liaisons": 1.0,
+      "blocked_by": null
+    },
+    {
+      "initiative_id": "init-012",
+      "data_scientists": 1.0,
+      "engineers": 1.5,
+      "clinical_liaisons": 0.5,
+      "blocked_by": null
+    }
+  ],
+  "strategic_priorities": [
+    "Clinical Excellence",
+    "Operational Efficiency",
+    "Revenue Growth",
+    "Patient Experience",
+    "Cost Reduction"
+  ]
+}
