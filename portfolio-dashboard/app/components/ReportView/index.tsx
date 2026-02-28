@@ -1,11 +1,13 @@
 "use client";
 
+import { Suspense } from "react";
 import type { ActiveReport, Category } from "@/lib/types";
 import Breadcrumb from "./Breadcrumb";
 import ReportContent from "./ReportContent";
 import ReportActions from "./ReportActions";
 import LoadingState from "../common/LoadingState";
 import { getCategoryById } from "@/lib/questions";
+import { reportRegistry } from "../reports";
 
 interface ReportViewProps {
   report: ActiveReport;
@@ -101,7 +103,25 @@ export default function ReportView({
       </div>
 
       {/* Content */}
-      {report.isLoading ? (
+      {report.type === "canned" && report.questionId ? (
+        (() => {
+          const entry = reportRegistry[report.questionId];
+          if (!entry) return null;
+          const CannedComponent = entry.component;
+          return (
+            <>
+              <Suspense fallback={<LoadingState />}>
+                <CannedComponent />
+              </Suspense>
+              <ReportActions
+                onFollowUp={onFollowUp}
+                onBack={onBack}
+                disabled={false}
+              />
+            </>
+          );
+        })()
+      ) : report.isLoading ? (
         <LoadingState />
       ) : report.result ? (
         <>

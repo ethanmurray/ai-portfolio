@@ -14,6 +14,7 @@ import {
   getCategoryById,
 } from "@/lib/questions";
 import { buildExecutiveSummaryPrompt } from "@/lib/prompts";
+import { reportRegistry } from "./components/reports";
 import QuestionLibrary from "./components/QuestionLibrary";
 import ReportView from "./components/ReportView";
 import CategoryNav from "./components/QuestionLibrary/CategoryNav";
@@ -108,6 +109,22 @@ export default function Home() {
       const q = getQuestionById(questionId);
       if (!q) return;
 
+      // Check for a canned report first
+      if (reportRegistry[questionId]) {
+        const report: ActiveReport = {
+          type: "canned",
+          questionId,
+          categoryId: q.category.id,
+          questionText: q.text,
+          horizon: q.horizon,
+          isLoading: false,
+        };
+        setSelectedCategory(q.category.id);
+        setActiveReport(report);
+        return;
+      }
+
+      // Fall through to live API generation
       const report: ActiveReport = {
         type: "question",
         questionId,

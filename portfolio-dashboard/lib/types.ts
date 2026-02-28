@@ -40,7 +40,7 @@ export interface ReportResult {
 }
 
 export interface ActiveReport {
-  type: "question" | "summary" | "custom";
+  type: "question" | "summary" | "custom" | "canned";
   questionId?: string;
   categoryId?: string;
   customQuestion?: string;
