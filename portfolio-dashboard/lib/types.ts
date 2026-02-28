@@ -52,6 +52,17 @@ export interface ActiveReport {
   previousReport?: ActiveReport;
 }
 
+// Browser history state (lightweight, serializable — no large data like base64 images)
+export interface HistoryState {
+  type: "home" | "report" | "initiative";
+  reportType?: ActiveReport["type"];
+  questionId?: string;
+  categoryId?: string;
+  initiativeId?: string;
+  horizon?: string;
+  parentState?: Omit<HistoryState, "parentState">;
+}
+
 // Search types
 export interface SearchResult {
   questionId: string;

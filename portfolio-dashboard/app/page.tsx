@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useCallback } from "react";
+import { useHistorySync } from "./hooks/useHistorySync";
 import type {
   ActiveReport,
   AskResponse,
@@ -31,6 +32,9 @@ export default function Home() {
 
   // Report state
   const [activeReport, setActiveReport] = useState<ActiveReport | null>(null);
+
+  // Sync view state with browser history (back/forward buttons)
+  useHistorySync(activeReport, setActiveReport);
 
   // API call
   const runReport = useCallback(
