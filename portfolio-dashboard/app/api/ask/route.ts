@@ -10,6 +10,71 @@ import {
 } from "@/lib/prompts";
 
 const anthropic = new Anthropic();
+const MAX_RETRIES = 2;
+
+/** Extract executable Python from Claude's response, stripping any markdown
+ *  fences or JSON wrapper that may have been included. */
+function extractPythonCode(raw: string): string {
+  // Try 1: If wrapped in JSON, extract python_code field
+  try {
+    const cleaned = raw
+      .replace(/^```json\s*\n?/gm, "")
+      .replace(/^```\s*$/gm, "")
+      .trim();
+    const parsed = JSON.parse(cleaned);
+    if (parsed.python_code) return parsed.python_code;
+  } catch {
+    // Not JSON — continue
+  }
+
+  // Try 2: Extract from markdown code block
+  const codeBlockMatch = raw.match(/```(?:python)?\s*\n([\s\S]*?)```/);
+  if (codeBlockMatch) return codeBlockMatch[1].trim();
+
+  // Try 3: Strip any leading/trailing markdown fences
+  return raw
+    .replace(/^```\w*\s*\n?/, "")
+    .replace(/\n?```\s*$/, "")
+    .trim();
+}
+
+/** Collect chart images from the sandbox (both inline results and saved files). */
+async function collectImages(sandbox: Sandbox, execution: Awaited<ReturnType<Sandbox["runCode"]>>): Promise<string[]> {
+  const images: string[] = [];
+
+  // Inline chart images from execution results
+  if (execution.results) {
+    for (const result of execution.results) {
+      if (result.png) images.push(result.png);
+    }
+  }
+
+  // Read saved chart files
+  try {
+    const listResult = await sandbox.runCode(
+      "import glob; print('\\n'.join(sorted(glob.glob('/tmp/chart_*.png'))))"
+    );
+    const chartFiles = listResult.logs.stdout
+      .join("")
+      .trim()
+      .split("\n")
+      .filter(Boolean);
+    for (const chartFile of chartFiles) {
+      try {
+        const chartBytes = await sandbox.files.read(chartFile);
+        if (chartBytes) {
+          images.push(Buffer.from(chartBytes).toString("base64"));
+        }
+      } catch {
+        // Skip unreadable files
+      }
+    }
+  } catch {
+    // Skip file-based chart collection on error
+  }
+
+  return images;
+}
 
 export async function POST(request: NextRequest) {
   try {
@@ -35,14 +100,16 @@ export async function POST(request: NextRequest) {
       horizon,
     });
 
+    const systemPrompt =
+      CODE_GENERATION_SYSTEM_PROMPT +
+      "\n\nHere is the complete dataset:\n" +
+      portfolioData;
+
     // 3. Call Claude to generate Python analysis code
     const codeGenResponse = await anthropic.messages.create({
       model: "claude-sonnet-4-20250514",
-      max_tokens: 4096,
-      system:
-        CODE_GENERATION_SYSTEM_PROMPT +
-        "\n\nHere is the complete dataset:\n" +
-        portfolioData,
+      max_tokens: 16384,
+      system: systemPrompt,
       messages: [{ role: "user", content: userPrompt }],
     });
 
@@ -51,23 +118,9 @@ export async function POST(request: NextRequest) {
         ? codeGenResponse.content[0].text
         : "";
 
-    // Parse the JSON response from Claude
-    let pythonCode: string;
-    let explanation: string;
-    try {
-      const cleaned = codeGenText
-        .replace(/```json\s*/g, "")
-        .replace(/```\s*/g, "")
-        .trim();
-      const parsed = JSON.parse(cleaned);
-      pythonCode = parsed.python_code;
-      explanation = parsed.explanation;
-    } catch {
-      pythonCode = codeGenText;
-      explanation = "Analysis code generated";
-    }
+    let pythonCode = extractPythonCode(codeGenText);
 
-    // 4. Execute in E2B sandbox
+    // 4. Execute in E2B sandbox with retry on failure
     let stdout = "";
     let images: string[] = [];
     let error: string | null = null;
@@ -76,48 +129,68 @@ export async function POST(request: NextRequest) {
 
     try {
       await sandbox.files.write("/tmp/portfolio.json", portfolioData);
-      const execution = await sandbox.runCode(pythonCode);
 
-      stdout = execution.logs.stdout.join("\n");
-
-      const stderr = execution.logs.stderr.join("\n");
-      if (execution.error) {
-        error = execution.error.name + ": " + execution.error.value;
-        if (stderr) error += "\n" + stderr;
-      }
-
-      // Collect inline chart images
-      if (execution.results) {
-        for (const result of execution.results) {
-          if (result.png) {
-            images.push(result.png);
-          }
+      for (let attempt = 0; attempt <= MAX_RETRIES; attempt++) {
+        // Clean chart files between retries
+        if (attempt > 0) {
+          await sandbox.runCode(
+            "import glob, os\nfor f in glob.glob('/tmp/chart_*.png'): os.remove(f)"
+          );
         }
-      }
 
-      // Read any saved chart files
-      try {
-        const listResult = await sandbox.runCode(
-          "import glob; print('\\n'.join(sorted(glob.glob('/tmp/chart_*.png'))))"
-        );
-        const chartFiles = listResult.logs.stdout
-          .join("")
-          .trim()
-          .split("\n")
-          .filter(Boolean);
-        for (const chartFile of chartFiles) {
-          try {
-            const chartBytes = await sandbox.files.read(chartFile);
-            if (chartBytes) {
-              const buffer = Buffer.from(chartBytes);
-              images.push(buffer.toString("base64"));
-            }
-          } catch {
-            // Skip unreadable files
-          }
+        const execution = await sandbox.runCode(pythonCode);
+
+        stdout = execution.logs.stdout.join("\n");
+        const stderr = execution.logs.stderr.join("\n");
+
+        if (execution.error) {
+          error =
+            execution.error.name + ": " + execution.error.value;
+          if (stderr) error += "\n" + stderr;
+        } else {
+          error = null;
         }
-      } catch {
-        // Skip file-based chart collection on error
+
+        // Collect images
+        images = await collectImages(sandbox, execution);
+
+        // Success — stop retrying
+        if (!execution.error) break;
+
+        // If retries remain, ask Claude to fix the code
+        if (attempt < MAX_RETRIES) {
+          console.log(
+            `Code execution failed (attempt ${attempt + 1}/${MAX_RETRIES + 1}), asking Claude to fix...`
+          );
+
+          const fixResponse = await anthropic.messages.create({
+            model: "claude-sonnet-4-20250514",
+            max_tokens: 16384,
+            messages: [
+              {
+                role: "user",
+                content: `Fix this Python code that failed with the error below.
+
+Error:
+${error}
+
+Code:
+${pythonCode}
+
+Return ONLY the corrected Python code. No markdown fences, no explanation. Just executable Python.
+The code loads portfolio data from '/tmp/portfolio.json' and saves charts to '/tmp/chart_N.png'.
+Available packages: pandas, numpy, scipy, matplotlib, seaborn.
+Do not use emoji or unicode symbols in print statements.`,
+              },
+            ],
+          });
+
+          const fixText =
+            fixResponse.content[0].type === "text"
+              ? fixResponse.content[0].text
+              : "";
+          pythonCode = extractPythonCode(fixText);
+        }
       }
     } finally {
       await sandbox.kill();
@@ -153,7 +226,7 @@ Write a brief executive narrative summarizing these findings.`;
     return NextResponse.json({
       question,
       python_code: pythonCode,
-      explanation,
+      explanation: "Analysis code generated",
       execution_results: { stdout, images, error },
       narrative,
     });
