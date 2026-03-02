@@ -13,49 +13,15 @@ import {
 import { analyzeQ001 } from "@/lib/reports/q001";
 import type { InitiativeMetrics } from "@/lib/reports/types";
 import {
-  TrendingUp,
-  TrendingDown,
-  Minus,
-  AlertTriangle,
-  CheckCircle2,
-  XCircle,
-} from "lucide-react";
+  formatDollars,
+  formatPercent,
+  TrendIcon,
+  statusColors,
+  statusBadgeStyles,
+  MetricCard,
+  CalloutBox,
+} from "./shared";
 
-const statusColors: Record<string, string> = {
-  production: "#22c55e",
-  scaling: "#3b82f6",
-  pilot: "#f59e0b",
-  stalled: "#ef4444",
-};
-
-const statusBadgeStyles: Record<string, string> = {
-  production: "bg-green-500/15 text-green-400",
-  scaling: "bg-blue-500/15 text-blue-400",
-  pilot: "bg-amber-500/15 text-amber-400",
-  stalled: "bg-red-500/15 text-red-400",
-};
-
-function formatDollars(n: number): string {
-  const abs = Math.abs(n);
-  const sign = n < 0 ? "-" : "";
-  if (abs >= 1_000_000) return `${sign}$${(abs / 1_000_000).toFixed(1)}M`;
-  if (abs >= 1_000) return `${sign}$${(abs / 1_000).toFixed(0)}K`;
-  return `${sign}$${abs.toFixed(0)}`;
-}
-
-function formatPercent(n: number): string {
-  return `${(n * 100).toFixed(0)}%`;
-}
-
-function TrendIcon({ trend }: { trend: "up" | "down" | "flat" }) {
-  if (trend === "up")
-    return <TrendingUp size={14} className="text-green-400" />;
-  if (trend === "down")
-    return <TrendingDown size={14} className="text-red-400" />;
-  return <Minus size={14} className="text-gray-500" />;
-}
-
-// Custom tooltip for the bar chart
 function ChartTooltip({
   active,
   payload,
@@ -121,41 +87,26 @@ export default function Q001Report({ onInitiativeClick }: Q001ReportProps) {
 
       {/* Metrics Row */}
       <div className="grid grid-cols-4 gap-4">
-        {[
-          {
-            label: "Total Invested",
-            value: formatDollars(totals.totalSpent),
-            detail: `of ${formatDollars(totals.totalAllocated)} allocated`,
-          },
-          {
-            label: "Cumulative ROI",
-            value: formatDollars(totals.totalROI),
-            detail: `${totals.efficiency.toFixed(1)}x return`,
-          },
-          {
-            label: "Q1 2026 Value Created",
-            value: formatDollars(totals.q1ValueCreated),
-            detail: "this quarter",
-          },
-          {
-            label: "Initiatives",
-            value: `${totals.initiativeCount}`,
-            detail: `${data.initiatives.filter((i) => i.status === "production").length} in production`,
-          },
-        ].map((metric) => (
-          <div
-            key={metric.label}
-            className="bg-slate-800/40 border border-slate-700/50 rounded-lg p-5"
-          >
-            <p className="text-xs font-medium text-gray-500 uppercase tracking-wider mb-2">
-              {metric.label}
-            </p>
-            <p className="text-2xl font-semibold text-gray-100">
-              {metric.value}
-            </p>
-            <p className="text-xs text-gray-500 mt-1">{metric.detail}</p>
-          </div>
-        ))}
+        <MetricCard
+          label="Total Invested"
+          value={formatDollars(totals.totalSpent)}
+          detail={`of ${formatDollars(totals.totalAllocated)} allocated`}
+        />
+        <MetricCard
+          label="Cumulative ROI"
+          value={formatDollars(totals.totalROI)}
+          detail={`${totals.efficiency.toFixed(1)}x return`}
+        />
+        <MetricCard
+          label="Q1 2026 Value Created"
+          value={formatDollars(totals.q1ValueCreated)}
+          detail="this quarter"
+        />
+        <MetricCard
+          label="Initiatives"
+          value={`${totals.initiativeCount}`}
+          detail={`${data.initiatives.filter((i) => i.status === "production").length} in production`}
+        />
       </div>
 
       {/* ROI Efficiency Chart */}
@@ -223,13 +174,7 @@ export default function Q001Report({ onInitiativeClick }: Q001ReportProps) {
 
       {/* Top Performers */}
       {data.topPerformers.length > 0 && (
-        <div className="border-l-4 border-green-500/60 bg-green-500/5 rounded-r-lg p-5">
-          <div className="flex items-center gap-2 mb-3">
-            <CheckCircle2 size={18} className="text-green-400" />
-            <h3 className="text-sm font-semibold text-green-300 uppercase tracking-wider">
-              Top Performers
-            </h3>
-          </div>
+        <CalloutBox type="positive" title="Top Performers">
           <div className="space-y-2">
             {data.topPerformers.slice(0, 5).map((i) => (
               <div key={i.id} className="flex items-baseline justify-between">
@@ -249,7 +194,7 @@ export default function Q001Report({ onInitiativeClick }: Q001ReportProps) {
               </div>
             ))}
           </div>
-        </div>
+        </CalloutBox>
       )}
 
       {/* Full Initiative Table */}
@@ -359,13 +304,7 @@ export default function Q001Report({ onInitiativeClick }: Q001ReportProps) {
 
       {/* Underperformers Callout */}
       {data.underperformers.length > 0 && (
-        <div className="border-l-4 border-red-500/60 bg-red-500/5 rounded-r-lg p-5">
-          <div className="flex items-center gap-2 mb-3">
-            <XCircle size={18} className="text-red-400" />
-            <h3 className="text-sm font-semibold text-red-300 uppercase tracking-wider">
-              Burning Cash
-            </h3>
-          </div>
+        <CalloutBox type="critical" title="Burning Cash">
           <div className="space-y-4">
             {data.underperformers.map((i) => (
               <div key={i.id}>
@@ -392,18 +331,12 @@ export default function Q001Report({ onInitiativeClick }: Q001ReportProps) {
               </div>
             ))}
           </div>
-        </div>
+        </CalloutBox>
       )}
 
       {/* Watch List Callout */}
       {data.watchList.length > 0 && (
-        <div className="border-l-4 border-amber-500/60 bg-amber-500/5 rounded-r-lg p-5">
-          <div className="flex items-center gap-2 mb-3">
-            <AlertTriangle size={18} className="text-amber-400" />
-            <h3 className="text-sm font-semibold text-amber-300 uppercase tracking-wider">
-              Watch List
-            </h3>
-          </div>
+        <CalloutBox type="warning" title="Watch List">
           <div className="space-y-4">
             {data.watchList.map((i) => (
               <div key={i.id}>
@@ -423,7 +356,7 @@ export default function Q001Report({ onInitiativeClick }: Q001ReportProps) {
               </div>
             ))}
           </div>
-        </div>
+        </CalloutBox>
       )}
 
       {/* Recommendation Narrative */}
