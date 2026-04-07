@@ -11,7 +11,7 @@ import {
   Cell,
 } from "recharts";
 import { analyzeQ051 } from "@/lib/reports/q051";
-import { formatPercent, MetricCard, CalloutBox } from "./shared";
+import { formatPercent, MetricCard, CalloutBox, useChartColors } from "./shared";
 
 interface Props {
   onInitiativeClick?: (id: string) => void;
@@ -19,6 +19,7 @@ interface Props {
 
 export default function Q051Report({ onInitiativeClick }: Props) {
   const data = useMemo(() => analyzeQ051(), []);
+  const chart = useChartColors();
 
   const chartData = data.patientFacing.map((i) => ({
     id: i.id,
@@ -62,12 +63,12 @@ export default function Q051Report({ onInitiativeClick }: Props) {
           <BarChart data={chartData} layout="vertical" margin={{ top: 0, right: 24, bottom: 0, left: 8 }}>
             <XAxis
               type="number"
-              tick={{ fill: "#9ca3af", fontSize: 12 }}
-              axisLine={{ stroke: "#374151" }}
+              tick={{ fill: chart.tick, fontSize: 12 }}
+              axisLine={{ stroke: chart.axis }}
               tickLine={false}
               tickFormatter={(v: number) => `${v.toFixed(1)}%`}
             />
-            <YAxis type="category" dataKey="name" width={220} tick={{ fill: "#d1d5db", fontSize: 12 }} axisLine={false} tickLine={false} />
+            <YAxis type="category" dataKey="name" width={220} tick={{ fill: chart.tickLabel, fontSize: 12 }} axisLine={false} tickLine={false} />
             <Tooltip
               content={({ active, payload }) => {
                 if (!active || !payload?.length) return null;

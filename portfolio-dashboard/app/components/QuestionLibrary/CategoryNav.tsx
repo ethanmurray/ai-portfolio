@@ -10,6 +10,7 @@ import {
   Server,
   LayoutGrid,
 } from "lucide-react";
+import { useTheme } from "../ThemeProvider";
 
 const iconMap: Record<string, React.ComponentType<{ size?: number }>> = {
   target: Target,
@@ -34,6 +35,8 @@ export default function CategoryNav({
   questionCounts,
 }: CategoryNavProps) {
   const totalCount = Object.values(questionCounts).reduce((a, b) => a + b, 0);
+  const { theme } = useTheme();
+  const activeText = theme === "dark" ? "text-white" : "text-gray-900";
 
   return (
     <nav className="space-y-1">
@@ -41,7 +44,7 @@ export default function CategoryNav({
         onClick={() => onSelect(null)}
         className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
           selected === null
-            ? "bg-slate-800 text-white border-l-2 border-blue-500 pl-[10px]"
+            ? `bg-slate-800 ${activeText} border-l-2 border-blue-500 pl-[10px]`
             : "text-gray-400 hover:bg-slate-800/50 hover:text-gray-300"
         }`}
       >
@@ -63,7 +66,7 @@ export default function CategoryNav({
             onClick={() => onSelect(isActive ? null : cat.id)}
             className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-colors ${
               isActive
-                ? "bg-slate-800 text-white border-l-2 border-blue-500 pl-[10px] font-medium"
+                ? `bg-slate-800 ${activeText} border-l-2 border-blue-500 pl-[10px] font-medium`
                 : "text-gray-400 hover:bg-slate-800/50 hover:text-gray-300"
             }`}
           >

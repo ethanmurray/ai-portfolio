@@ -11,7 +11,7 @@ import {
   Cell,
 } from "recharts";
 import { analyzeQ014 } from "@/lib/reports/q014";
-import { formatDollars, MetricCard, CalloutBox, statusColors } from "./shared";
+import { formatDollars, MetricCard, CalloutBox, statusColors, useChartColors } from "./shared";
 
 function ValueTooltip({
   active,
@@ -37,6 +37,7 @@ interface Props {
 
 export default function Q014Report({ onInitiativeClick }: Props) {
   const data = useMemo(() => analyzeQ014(), []);
+  const chart = useChartColors();
 
   const chartData = data.initiatives
     .filter((i) => i.q1RoiDelta !== 0)
@@ -79,12 +80,12 @@ export default function Q014Report({ onInitiativeClick }: Props) {
           <BarChart data={chartData} layout="vertical" margin={{ top: 0, right: 24, bottom: 0, left: 8 }}>
             <XAxis
               type="number"
-              tick={{ fill: "#9ca3af", fontSize: 12 }}
-              axisLine={{ stroke: "#374151" }}
+              tick={{ fill: chart.tick, fontSize: 12 }}
+              axisLine={{ stroke: chart.axis }}
               tickLine={false}
               tickFormatter={(v: number) => formatDollars(v)}
             />
-            <YAxis type="category" dataKey="name" width={220} tick={{ fill: "#d1d5db", fontSize: 12 }} axisLine={false} tickLine={false} />
+            <YAxis type="category" dataKey="name" width={220} tick={{ fill: chart.tickLabel, fontSize: 12 }} axisLine={false} tickLine={false} />
             <Tooltip content={<ValueTooltip />} cursor={{ fill: "rgba(148, 163, 184, 0.08)" }} />
             <Bar
               dataKey="q1Roi"

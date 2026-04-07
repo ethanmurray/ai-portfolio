@@ -18,6 +18,7 @@ import {
   CalloutBox,
   StatusBadge,
   statusBadgeStyles,
+  useChartColors,
 } from "./shared";
 
 interface Props {
@@ -26,6 +27,7 @@ interface Props {
 
 export default function Q039Report({ onInitiativeClick }: Props) {
   const data = useMemo(() => analyzeQ039(), []);
+  const chart = useChartColors();
 
   const chartData = data.initiatives.map((i) => ({
     id: i.id,
@@ -69,12 +71,12 @@ export default function Q039Report({ onInitiativeClick }: Props) {
             <XAxis
               type="number"
               domain={[0, 1]}
-              tick={{ fill: "#9ca3af", fontSize: 12 }}
-              axisLine={{ stroke: "#374151" }}
+              tick={{ fill: chart.tick, fontSize: 12 }}
+              axisLine={{ stroke: chart.axis }}
               tickLine={false}
               tickFormatter={(v: number) => `${(v * 100).toFixed(0)}%`}
             />
-            <YAxis type="category" dataKey="name" width={220} tick={{ fill: "#d1d5db", fontSize: 12 }} axisLine={false} tickLine={false} />
+            <YAxis type="category" dataKey="name" width={220} tick={{ fill: chart.tickLabel, fontSize: 12 }} axisLine={false} tickLine={false} />
             <Tooltip
               content={({ active, payload }) => {
                 if (!active || !payload?.length) return null;

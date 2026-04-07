@@ -11,7 +11,7 @@ import {
   Cell,
 } from "recharts";
 import { analyzeQ029 } from "@/lib/reports/q029";
-import { MetricCard, CalloutBox } from "./shared";
+import { MetricCard, CalloutBox, useChartColors } from "./shared";
 
 interface Props {
   onInitiativeClick?: (id: string) => void;
@@ -19,6 +19,7 @@ interface Props {
 
 export default function Q029Report({ onInitiativeClick }: Props) {
   const data = useMemo(() => analyzeQ029(), []);
+  const chart = useChartColors();
 
   const chartData = data.byInitiative.slice(0, 15).map((i) => ({
     id: i.initiativeId,
@@ -65,8 +66,8 @@ export default function Q029Report({ onInitiativeClick }: Props) {
         </p>
         <ResponsiveContainer width="100%" height={Math.max(300, chartData.length * 32)}>
           <BarChart data={chartData} layout="vertical" margin={{ top: 0, right: 24, bottom: 0, left: 8 }}>
-            <XAxis type="number" tick={{ fill: "#9ca3af", fontSize: 12 }} axisLine={{ stroke: "#374151" }} tickLine={false} />
-            <YAxis type="category" dataKey="name" width={200} tick={{ fill: "#d1d5db", fontSize: 12 }} axisLine={false} tickLine={false} />
+            <XAxis type="number" tick={{ fill: chart.tick, fontSize: 12 }} axisLine={{ stroke: chart.axis }} tickLine={false} />
+            <YAxis type="category" dataKey="name" width={200} tick={{ fill: chart.tickLabel, fontSize: 12 }} axisLine={false} tickLine={false} />
             <Tooltip
               content={({ active, payload }) => {
                 if (!active || !payload?.length) return null;
@@ -106,8 +107,8 @@ export default function Q029Report({ onInitiativeClick }: Props) {
         </h3>
         <ResponsiveContainer width="100%" height={Math.max(200, typeChartData.length * 40)}>
           <BarChart data={typeChartData} layout="vertical" margin={{ top: 0, right: 24, bottom: 0, left: 8 }}>
-            <XAxis type="number" tick={{ fill: "#9ca3af", fontSize: 12 }} axisLine={{ stroke: "#374151" }} tickLine={false} />
-            <YAxis type="category" dataKey="type" width={140} tick={{ fill: "#d1d5db", fontSize: 12 }} axisLine={false} tickLine={false} />
+            <XAxis type="number" tick={{ fill: chart.tick, fontSize: 12 }} axisLine={{ stroke: chart.axis }} tickLine={false} />
+            <YAxis type="category" dataKey="type" width={140} tick={{ fill: chart.tickLabel, fontSize: 12 }} axisLine={false} tickLine={false} />
             <Tooltip
               content={({ active, payload }) => {
                 if (!active || !payload?.length) return null;

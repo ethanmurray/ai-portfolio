@@ -11,7 +11,7 @@ import {
   Legend,
 } from "recharts";
 import { analyzeQ059 } from "@/lib/reports/q059";
-import { formatDollars, MetricCard, CalloutBox } from "./shared";
+import { formatDollars, MetricCard, CalloutBox, useChartColors } from "./shared";
 
 interface Props {
   onInitiativeClick?: (id: string) => void;
@@ -19,6 +19,7 @@ interface Props {
 
 export default function Q059Report({ onInitiativeClick }: Props) {
   const data = useMemo(() => analyzeQ059(), []);
+  const chart = useChartColors();
 
   const resourceData = data.allInitiatives
     .filter((i) => i.totalStaff > 0)
@@ -132,8 +133,8 @@ export default function Q059Report({ onInitiativeClick }: Props) {
           </h3>
           <ResponsiveContainer width="100%" height={Math.max(300, resourceData.length * 32)}>
             <BarChart data={resourceData} layout="vertical" margin={{ top: 0, right: 24, bottom: 0, left: 8 }}>
-              <XAxis type="number" tick={{ fill: "#9ca3af", fontSize: 12 }} axisLine={{ stroke: "#374151" }} tickLine={false} />
-              <YAxis type="category" dataKey="name" width={200} tick={{ fill: "#d1d5db", fontSize: 12 }} axisLine={false} tickLine={false} />
+              <XAxis type="number" tick={{ fill: chart.tick, fontSize: 12 }} axisLine={{ stroke: chart.axis }} tickLine={false} />
+              <YAxis type="category" dataKey="name" width={200} tick={{ fill: chart.tickLabel, fontSize: 12 }} axisLine={false} tickLine={false} />
               <Tooltip
                 content={({ active, payload }) => {
                   if (!active || !payload?.length) return null;

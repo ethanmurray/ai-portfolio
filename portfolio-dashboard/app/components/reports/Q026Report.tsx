@@ -17,6 +17,7 @@ import {
   StatusBadge,
   severityBadgeStyles,
   severityColors,
+  useChartColors,
 } from "./shared";
 
 interface Props {
@@ -25,6 +26,7 @@ interface Props {
 
 export default function Q026Report({ onInitiativeClick }: Props) {
   const data = useMemo(() => analyzeQ026(), []);
+  const chart = useChartColors();
 
   const chartData = data.byInitiative.map((g) => ({
     id: g.id,
@@ -69,8 +71,8 @@ export default function Q026Report({ onInitiativeClick }: Props) {
           </h3>
           <ResponsiveContainer width="100%" height={Math.max(250, chartData.length * 35)}>
             <BarChart data={chartData} layout="vertical" margin={{ top: 0, right: 24, bottom: 0, left: 8 }}>
-              <XAxis type="number" tick={{ fill: "#9ca3af", fontSize: 12 }} axisLine={{ stroke: "#374151" }} tickLine={false} />
-              <YAxis type="category" dataKey="name" width={200} tick={{ fill: "#d1d5db", fontSize: 12 }} axisLine={false} tickLine={false} />
+              <XAxis type="number" tick={{ fill: chart.tick, fontSize: 12 }} axisLine={{ stroke: chart.axis }} tickLine={false} />
+              <YAxis type="category" dataKey="name" width={200} tick={{ fill: chart.tickLabel, fontSize: 12 }} axisLine={false} tickLine={false} />
               <Tooltip
                 content={({ active, payload }) => {
                   if (!active || !payload?.length) return null;

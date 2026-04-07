@@ -3,6 +3,19 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  --chart-grid: #e2e8f0;
+  --chart-axis: #cbd5e1;
+  --chart-tick: #64748b;
+  --chart-tick-label: #374151;
+}
+
+.dark {
+  --background: #0a0a0a;
+  --foreground: #ededed;
+  --chart-grid: #1e293b;
+  --chart-axis: #374151;
+  --chart-tick: #6b7280;
+  --chart-tick-label: #d1d5db;
 }
 
 @theme inline {
@@ -12,15 +25,136 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* ─── Light Mode Overrides ─────────────────────────────────────────
+   When the dark class is NOT present on <html>, remap dark-optimized
+   Tailwind utilities to their light equivalents. This avoids changing
+   every component className while providing a complete light theme.
+   ─────────────────────────────────────────────────────────────────── */
+
+/* — Page & surface backgrounds — */
+:root:not(.dark) .bg-slate-950      { background-color: #f8fafc !important; }
+:root:not(.dark) .bg-slate-800\/40  { background-color: #ffffff !important; }
+:root:not(.dark) .bg-slate-800\/60  { background-color: #f1f5f9 !important; }
+:root:not(.dark) .bg-slate-800\/80  { background-color: #f1f5f9 !important; }
+:root:not(.dark) .bg-slate-800\/50  { background-color: #f1f5f9 !important; }
+:root:not(.dark) .bg-slate-800      { background-color: #e2e8f0 !important; }
+:root:not(.dark) .bg-slate-950\/50  { background-color: #f8fafc !important; }
+:root:not(.dark) .bg-slate-700\/50  { background-color: #e2e8f0 !important; }
+:root:not(.dark) .bg-slate-700      { background-color: #d1d5db !important; }
+:root:not(.dark) .bg-slate-700\/20  { background-color: transparent !important; }
+
+/* — Alert / error backgrounds — */
+:root:not(.dark) .bg-amber-900\/15  { background-color: #fffbeb !important; }
+
+/* — Status / semantic badge backgrounds — */
+:root:not(.dark) .bg-green-500\/15  { background-color: #f0fdf4 !important; }
+:root:not(.dark) .bg-blue-500\/15   { background-color: #eff6ff !important; }
+:root:not(.dark) .bg-amber-500\/15  { background-color: #fffbeb !important; }
+:root:not(.dark) .bg-red-500\/15    { background-color: #fef2f2 !important; }
+:root:not(.dark) .bg-orange-500\/15 { background-color: #fff7ed !important; }
+:root:not(.dark) .bg-gray-500\/15   { background-color: #f3f4f6 !important; }
+:root:not(.dark) .bg-blue-500\/5    { background-color: #eff6ff !important; }
+:root:not(.dark) .bg-green-500\/5   { background-color: #f0fdf4 !important; }
+:root:not(.dark) .bg-amber-500\/5   { background-color: #fffbeb !important; }
+:root:not(.dark) .bg-red-500\/5     { background-color: #fef2f2 !important; }
+:root:not(.dark) .bg-blue-500\/10   { background-color: #eff6ff !important; }
+
+/* — Border colors — */
+:root:not(.dark) .border-slate-700\/50 { border-color: #e2e8f0 !important; }
+:root:not(.dark) .border-slate-700     { border-color: #cbd5e1 !important; }
+:root:not(.dark) .border-slate-700\/30 { border-color: #f1f5f9 !important; }
+:root:not(.dark) .border-slate-800     { border-color: #e2e8f0 !important; }
+:root:not(.dark) .border-slate-600     { border-color: #e2e8f0 !important; }
+:root:not(.dark) .border-amber-700\/40 { border-color: #fcd34d !important; }
+
+/* — Semantic border accents (keep vibrant) — */
+:root:not(.dark) .border-green-500\/30 { border-color: #86efac !important; }
+:root:not(.dark) .border-blue-500\/30  { border-color: #93c5fd !important; }
+:root:not(.dark) .border-amber-500\/30 { border-color: #fcd34d !important; }
+:root:not(.dark) .border-red-500\/30   { border-color: #fca5a5 !important; }
+
+/* — Text: gray scale — */
+:root:not(.dark) .text-gray-100 { color: #111827 !important; }
+:root:not(.dark) .text-gray-200 { color: #1f2937 !important; }
+:root:not(.dark) .text-gray-300 { color: #374151 !important; }
+:root:not(.dark) .text-gray-400 { color: #6b7280 !important; }
+:root:not(.dark) .text-gray-500 { color: #6b7280 !important; }
+:root:not(.dark) .text-gray-600 { color: #9ca3af !important; }
+
+/* — Text: semantic colors (darken for light bg contrast) — */
+:root:not(.dark) .text-green-400  { color: #16a34a !important; }
+:root:not(.dark) .text-green-300  { color: #15803d !important; }
+:root:not(.dark) .text-red-400    { color: #dc2626 !important; }
+:root:not(.dark) .text-red-300    { color: #b91c1c !important; }
+:root:not(.dark) .text-amber-400  { color: #d97706 !important; }
+:root:not(.dark) .text-amber-300  { color: #b45309 !important; }
+:root:not(.dark) .text-blue-400   { color: #2563eb !important; }
+:root:not(.dark) .text-blue-300   { color: #1d4ed8 !important; }
+:root:not(.dark) .text-orange-400 { color: #ea580c !important; }
+:root:not(.dark) .text-emerald-400 { color: #059669 !important; }
+
+/* — Text: code / syntax — */
+:root:not(.dark) .text-green-400\/80 { color: #15803d !important; }
+:root:not(.dark) .text-amber-300\/80 { color: #92400e !important; }
+
+/* — Hover: backgrounds — */
+:root:not(.dark) .hover\:bg-slate-800\/50:hover { background-color: #f1f5f9 !important; }
+:root:not(.dark) .hover\:bg-slate-800\/60:hover { background-color: #f1f5f9 !important; }
+:root:not(.dark) .hover\:bg-slate-700:hover     { background-color: #e2e8f0 !important; }
+:root:not(.dark) .hover\:bg-slate-700\/20:hover { background-color: #f8fafc !important; }
+:root:not(.dark) .hover\:bg-blue-500\/10:hover  { background-color: #dbeafe !important; }
+
+/* — Hover: text — */
+:root:not(.dark) .hover\:text-gray-300:hover { color: #374151 !important; }
+:root:not(.dark) .hover\:text-gray-100:hover { color: #111827 !important; }
+:root:not(.dark) .hover\:text-blue-300:hover { color: #1d4ed8 !important; }
+
+/* — Hover: borders — */
+:root:not(.dark) .hover\:border-slate-700:hover     { border-color: #cbd5e1 !important; }
+:root:not(.dark) .hover\:border-slate-700\/50:hover  { border-color: #cbd5e1 !important; }
+:root:not(.dark) .hover\:border-blue-500\/40:hover   { border-color: #93c5fd !important; }
+
+/* — Group hover — */
+:root:not(.dark) .group:hover .group-hover\:text-blue-400\/70 { color: rgba(37, 99, 235, 0.7) !important; }
+:root:not(.dark) .group:hover .group-hover\:text-gray-100     { color: #111827 !important; }
+
+/* — Focus — */
+:root:not(.dark) .focus\:border-blue-500\/70:focus { border-color: #93c5fd !important; }
+:root:not(.dark) .focus\:ring-blue-500\/40:focus   { --tw-ring-color: rgba(59, 130, 246, 0.25) !important; }
+:root:not(.dark) .focus\:border-blue-500\/60:focus { border-color: #93c5fd !important; }
+:root:not(.dark) .focus\:ring-blue-500\/30:focus   { --tw-ring-color: rgba(59, 130, 246, 0.2) !important; }
+
+/* — Dividers (bg used as lines) — */
+:root:not(.dark) .bg-slate-800.h-px { background-color: #e2e8f0 !important; }
+
+/* — Disabled states — */
+:root:not(.dark) .disabled\:bg-slate-700:disabled { background-color: #e5e7eb !important; }
+:root:not(.dark) .disabled\:text-gray-500:disabled { color: #9ca3af !important; }
+
+/* — Loading spinner — */
+:root:not(.dark) .border-slate-700 { border-color: #e2e8f0 !important; }
+
+/* — Placeholder — */
+:root:not(.dark) .placeholder-gray-500::placeholder { color: #9ca3af !important; }
+
+/* — Light mode card shadow for depth — */
+:root:not(.dark) .bg-slate-800\/40.border {
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.06), 0 1px 2px -1px rgba(0, 0, 0, 0.06) !important;
+}
+
+/* — Semantic border (search result highlight) — */
+:root:not(.dark) .border-blue-500\/20 { border-color: #bfdbfe !important; }
+:root:not(.dark) .hover\:border-blue-500\/40:hover { border-color: #93c5fd !important; }
+
+/* — Slate text used for icons — */
+:root:not(.dark) .text-slate-600 { color: #94a3b8 !important; }
+
+/* — Chart legend dots — */
+:root:not(.dark) .bg-blue-500  { background-color: #3b82f6 !important; }
+:root:not(.dark) .bg-emerald-500 { background-color: #10b981 !important; }

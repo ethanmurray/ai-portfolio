@@ -20,6 +20,7 @@ import { reportRegistry } from "./components/reports";
 import QuestionLibrary from "./components/QuestionLibrary";
 import ReportView from "./components/ReportView";
 import CategoryNav from "./components/QuestionLibrary/CategoryNav";
+import { ThemeToggle } from "./components/ThemeProvider";
 
 const categories: Category[] = getCategories();
 const horizons: TimeHorizon[] = getTimeHorizons();
@@ -279,15 +280,18 @@ export default function Home() {
               Cascade AI Portfolio
             </h1>
           </div>
-          <span className="text-xs text-gray-600">
-            Data as of {asOf}
-          </span>
+          <div className="flex items-center gap-3">
+            <span className="text-xs text-gray-600">
+              Data as of {asOf}
+            </span>
+            <ThemeToggle />
+          </div>
         </div>
 
         {/* Decision prompt + search - only in library view */}
         {!activeReport && (
           <div className="mb-6 flex flex-wrap items-baseline gap-x-6 gap-y-3">
-            <h2 className="text-xl font-semibold text-white tracking-tight whitespace-nowrap">
+            <h2 className="text-xl font-semibold text-gray-100 tracking-tight whitespace-nowrap">
               What decision are you making today?
             </h2>
           </div>

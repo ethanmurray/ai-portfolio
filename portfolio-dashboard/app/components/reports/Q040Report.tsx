@@ -12,7 +12,7 @@ import {
   ReferenceLine,
 } from "recharts";
 import { analyzeQ040 } from "@/lib/reports/q040";
-import { MetricCard, CalloutBox } from "./shared";
+import { MetricCard, CalloutBox, useChartColors } from "./shared";
 
 interface Props {
   onInitiativeClick?: (id: string) => void;
@@ -20,6 +20,7 @@ interface Props {
 
 export default function Q040Report({ onInitiativeClick }: Props) {
   const data = useMemo(() => analyzeQ040(), []);
+  const chart = useChartColors();
 
   const chartData = data.initiatives.map((i) => ({
     id: i.id,
@@ -76,21 +77,21 @@ export default function Q040Report({ onInitiativeClick }: Props) {
               type="number"
               dataKey="errorRate"
               name="Error Rate"
-              tick={{ fill: "#9ca3af", fontSize: 12 }}
-              axisLine={{ stroke: "#374151" }}
+              tick={{ fill: chart.tick, fontSize: 12 }}
+              axisLine={{ stroke: chart.axis }}
               tickLine={false}
               tickFormatter={(v: number) => `${(v * 100).toFixed(0)}%`}
-              label={{ value: "Error Rate", position: "insideBottom", offset: -10, style: { fill: "#6b7280", fontSize: 11 } }}
+              label={{ value: "Error Rate", position: "insideBottom", offset: -10, style: { fill: chart.labelFill, fontSize: 11 } }}
             />
             <YAxis
               type="number"
               dataKey="satisfaction"
               name="Satisfaction"
-              tick={{ fill: "#9ca3af", fontSize: 12 }}
-              axisLine={{ stroke: "#374151" }}
+              tick={{ fill: chart.tick, fontSize: 12 }}
+              axisLine={{ stroke: chart.axis }}
               tickLine={false}
               domain={[1, 5]}
-              label={{ value: "User Satisfaction", angle: -90, position: "insideLeft", style: { fill: "#6b7280", fontSize: 11 } }}
+              label={{ value: "User Satisfaction", angle: -90, position: "insideLeft", style: { fill: chart.labelFill, fontSize: 11 } }}
             />
             <Tooltip
               content={({ active, payload }) => {

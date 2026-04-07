@@ -11,7 +11,7 @@ import {
   Cell,
 } from "recharts";
 import { analyzeQ015 } from "@/lib/reports/q015";
-import { formatDollars, MetricCard, CalloutBox, StatusBadge } from "./shared";
+import { formatDollars, MetricCard, CalloutBox, StatusBadge, useChartColors } from "./shared";
 
 function ConfTooltip({
   active,
@@ -38,6 +38,7 @@ interface Props {
 
 export default function Q015Report({ onInitiativeClick }: Props) {
   const data = useMemo(() => analyzeQ015(), []);
+  const chart = useChartColors();
 
   const chartData = data.initiatives.map((i) => ({
     id: i.id,
@@ -79,8 +80,8 @@ export default function Q015Report({ onInitiativeClick }: Props) {
         </p>
         <ResponsiveContainer width="100%" height={Math.max(350, chartData.length * 28)}>
           <BarChart data={chartData} layout="vertical" margin={{ top: 0, right: 24, bottom: 0, left: 8 }}>
-            <XAxis type="number" domain={[0, 100]} tick={{ fill: "#9ca3af", fontSize: 12 }} axisLine={{ stroke: "#374151" }} tickLine={false} />
-            <YAxis type="category" dataKey="name" width={220} tick={{ fill: "#d1d5db", fontSize: 12 }} axisLine={false} tickLine={false} />
+            <XAxis type="number" domain={[0, 100]} tick={{ fill: chart.tick, fontSize: 12 }} axisLine={{ stroke: chart.axis }} tickLine={false} />
+            <YAxis type="category" dataKey="name" width={220} tick={{ fill: chart.tickLabel, fontSize: 12 }} axisLine={false} tickLine={false} />
             <Tooltip content={<ConfTooltip />} cursor={{ fill: "rgba(148, 163, 184, 0.08)" }} />
             <Bar
               dataKey="score"

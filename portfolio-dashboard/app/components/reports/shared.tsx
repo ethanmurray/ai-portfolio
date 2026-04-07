@@ -10,6 +10,21 @@ import {
   Info,
 } from "lucide-react";
 import type { ReactNode } from "react";
+import { useTheme } from "../ThemeProvider";
+
+// ── Chart Colors (theme-aware) ──────────────────────────────────
+
+export function useChartColors() {
+  const { theme } = useTheme();
+  return {
+    grid: theme === "dark" ? "#1e293b" : "#e2e8f0",
+    axis: theme === "dark" ? "#374151" : "#cbd5e1",
+    tick: theme === "dark" ? "#6b7280" : "#64748b",
+    tickLabel: theme === "dark" ? "#d1d5db" : "#374151",
+    labelFill: theme === "dark" ? "#6b7280" : "#64748b",
+    cursor: theme === "dark" ? "rgba(148, 163, 184, 0.08)" : "rgba(0, 0, 0, 0.04)",
+  };
+}
 
 // ── Number Formatters ────────────────────────────────────────────
 

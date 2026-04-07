@@ -11,7 +11,7 @@ import {
   Cell,
 } from "recharts";
 import { analyzeQ041 } from "@/lib/reports/q041";
-import { MetricCard, CalloutBox } from "./shared";
+import { MetricCard, CalloutBox, useChartColors } from "./shared";
 
 interface Props {
   onInitiativeClick?: (id: string) => void;
@@ -19,6 +19,7 @@ interface Props {
 
 export default function Q041Report({ onInitiativeClick }: Props) {
   const data = useMemo(() => analyzeQ041(), []);
+  const chart = useChartColors();
 
   const chartData = data.departments.map((d) => ({
     dept: d.department,
@@ -56,8 +57,8 @@ export default function Q041Report({ onInitiativeClick }: Props) {
         </p>
         <ResponsiveContainer width="100%" height={Math.max(350, chartData.length * 28)}>
           <BarChart data={chartData} layout="vertical" margin={{ top: 0, right: 24, bottom: 0, left: 8 }}>
-            <XAxis type="number" tick={{ fill: "#9ca3af", fontSize: 12 }} axisLine={{ stroke: "#374151" }} tickLine={false} />
-            <YAxis type="category" dataKey="dept" width={180} tick={{ fill: "#d1d5db", fontSize: 12 }} axisLine={false} tickLine={false} />
+            <XAxis type="number" tick={{ fill: chart.tick, fontSize: 12 }} axisLine={{ stroke: chart.axis }} tickLine={false} />
+            <YAxis type="category" dataKey="dept" width={180} tick={{ fill: chart.tickLabel, fontSize: 12 }} axisLine={false} tickLine={false} />
             <Tooltip
               content={({ active, payload }) => {
                 if (!active || !payload?.length) return null;

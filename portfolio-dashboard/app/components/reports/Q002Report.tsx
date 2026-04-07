@@ -18,6 +18,7 @@ import {
   MetricCard,
   CalloutBox,
   StatusBadge,
+  useChartColors,
 } from "./shared";
 
 function ScatterTooltip({
@@ -47,6 +48,7 @@ interface Props {
 
 export default function Q002Report({ onInitiativeClick }: Props) {
   const data = useMemo(() => analyzeQ002(), []);
+  const chart = useChartColors();
 
   const chartData = data.pilots.map((p) => ({
     id: p.id,
@@ -97,20 +99,20 @@ export default function Q002Report({ onInitiativeClick }: Props) {
               type="number"
               dataKey="months"
               name="Months"
-              tick={{ fill: "#9ca3af", fontSize: 12 }}
-              axisLine={{ stroke: "#374151" }}
+              tick={{ fill: chart.tick, fontSize: 12 }}
+              axisLine={{ stroke: chart.axis }}
               tickLine={false}
-              label={{ value: "Months in Pilot", position: "insideBottom", offset: -5, style: { fill: "#6b7280", fontSize: 11 } }}
+              label={{ value: "Months in Pilot", position: "insideBottom", offset: -5, style: { fill: chart.labelFill, fontSize: 11 } }}
             />
             <YAxis
               type="number"
               dataKey="adoption"
               name="Adoption"
-              tick={{ fill: "#9ca3af", fontSize: 12 }}
-              axisLine={{ stroke: "#374151" }}
+              tick={{ fill: chart.tick, fontSize: 12 }}
+              axisLine={{ stroke: chart.axis }}
               tickLine={false}
               tickFormatter={(v: number) => `${(v * 100).toFixed(0)}%`}
-              label={{ value: "Adoption Rate", angle: -90, position: "insideLeft", style: { fill: "#6b7280", fontSize: 11 } }}
+              label={{ value: "Adoption Rate", angle: -90, position: "insideLeft", style: { fill: chart.labelFill, fontSize: 11 } }}
             />
             <Tooltip content={<ScatterTooltip />} />
             <ReferenceLine x={6} stroke="#ef4444" strokeDasharray="4 4" label={{ value: "6mo", position: "top", style: { fill: "#ef4444", fontSize: 10 } }} />

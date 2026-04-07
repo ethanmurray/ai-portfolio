@@ -20,6 +20,7 @@ import {
   statusBadgeStyles,
   MetricCard,
   CalloutBox,
+  useChartColors,
 } from "./shared";
 
 function ChartTooltip({
@@ -50,6 +51,7 @@ interface Q001ReportProps {
 
 export default function Q001Report({ onInitiativeClick }: Q001ReportProps) {
   const data = useMemo(() => analyzeQ001(), []);
+  const chart = useChartColors();
 
   const chartData = data.initiatives
     .filter((i) => i.efficiency > 0)
@@ -125,8 +127,8 @@ export default function Q001Report({ onInitiativeClick }: Q001ReportProps) {
           >
             <XAxis
               type="number"
-              tick={{ fill: "#9ca3af", fontSize: 12 }}
-              axisLine={{ stroke: "#374151" }}
+              tick={{ fill: chart.tick, fontSize: 12 }}
+              axisLine={{ stroke: chart.axis }}
               tickLine={false}
               tickFormatter={(v: number) => `${v.toFixed(0)}x`}
             />
@@ -134,11 +136,11 @@ export default function Q001Report({ onInitiativeClick }: Q001ReportProps) {
               type="category"
               dataKey="name"
               width={220}
-              tick={{ fill: "#d1d5db", fontSize: 12 }}
+              tick={{ fill: chart.tickLabel, fontSize: 12 }}
               axisLine={false}
               tickLine={false}
             />
-            <Tooltip content={<ChartTooltip />} cursor={{ fill: "rgba(148, 163, 184, 0.08)" }} />
+            <Tooltip content={<ChartTooltip />} cursor={{ fill: chart.cursor }} />
             <Bar
               dataKey="efficiency"
               radius={[0, 4, 4, 0]}

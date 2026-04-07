@@ -11,7 +11,7 @@ import {
   Cell,
 } from "recharts";
 import { analyzeQ003 } from "@/lib/reports/q003";
-import { MetricCard, CalloutBox } from "./shared";
+import { MetricCard, CalloutBox, useChartColors } from "./shared";
 
 function CategoryTooltip({
   active,
@@ -38,6 +38,7 @@ interface Props {
 
 export default function Q003Report({ onInitiativeClick }: Props) {
   const data = useMemo(() => analyzeQ003(), []);
+  const chart = useChartColors();
 
   const chartData = data.categoryGroups.map((g) => ({
     category: g.category.length > 25 ? g.category.slice(0, 23) + "..." : g.category,
@@ -82,8 +83,8 @@ export default function Q003Report({ onInitiativeClick }: Props) {
         </h3>
         <ResponsiveContainer width="100%" height={Math.max(300, chartData.length * 35)}>
           <BarChart data={chartData} layout="vertical" margin={{ top: 0, right: 24, bottom: 0, left: 8 }}>
-            <XAxis type="number" tick={{ fill: "#9ca3af", fontSize: 12 }} axisLine={{ stroke: "#374151" }} tickLine={false} />
-            <YAxis type="category" dataKey="category" width={200} tick={{ fill: "#d1d5db", fontSize: 12 }} axisLine={false} tickLine={false} />
+            <XAxis type="number" tick={{ fill: chart.tick, fontSize: 12 }} axisLine={{ stroke: chart.axis }} tickLine={false} />
+            <YAxis type="category" dataKey="category" width={200} tick={{ fill: chart.tickLabel, fontSize: 12 }} axisLine={false} tickLine={false} />
             <Tooltip content={<CategoryTooltip />} cursor={{ fill: "rgba(148, 163, 184, 0.08)" }} />
             <Bar dataKey="count" radius={[0, 4, 4, 0]} barSize={20}>
               {chartData.map((entry) => (

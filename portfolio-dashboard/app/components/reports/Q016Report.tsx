@@ -11,7 +11,7 @@ import {
   Legend,
 } from "recharts";
 import { analyzeQ016 } from "@/lib/reports/q016";
-import { formatDollars, MetricCard, CalloutBox } from "./shared";
+import { formatDollars, MetricCard, CalloutBox, useChartColors } from "./shared";
 
 function DualTooltip({
   active,
@@ -41,6 +41,7 @@ interface Props {
 
 export default function Q016Report({ onInitiativeClick }: Props) {
   const data = useMemo(() => analyzeQ016(), []);
+  const chart = useChartColors();
 
   const netValue = data.latestROI - data.latestSpend;
 
@@ -84,19 +85,19 @@ export default function Q016Report({ onInitiativeClick }: Props) {
           <LineChart data={data.timeSeries} margin={{ top: 10, right: 24, bottom: 10, left: 10 }}>
             <XAxis
               dataKey="month"
-              tick={{ fill: "#9ca3af", fontSize: 11 }}
-              axisLine={{ stroke: "#374151" }}
+              tick={{ fill: chart.tick, fontSize: 11 }}
+              axisLine={{ stroke: chart.axis }}
               tickLine={false}
             />
             <YAxis
-              tick={{ fill: "#9ca3af", fontSize: 12 }}
-              axisLine={{ stroke: "#374151" }}
+              tick={{ fill: chart.tick, fontSize: 12 }}
+              axisLine={{ stroke: chart.axis }}
               tickLine={false}
               tickFormatter={(v: number) => formatDollars(v)}
             />
             <Tooltip content={<DualTooltip />} />
             <Legend
-              wrapperStyle={{ fontSize: 12, color: "#9ca3af" }}
+              wrapperStyle={{ fontSize: 12, color: chart.tick }}
               formatter={(value: string) =>
                 value === "cumulativeSpend" ? "Cumulative Spend" : "Cumulative ROI"
               }

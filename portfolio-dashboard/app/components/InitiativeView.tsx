@@ -31,6 +31,7 @@ import {
   Stethoscope,
   Ban,
 } from "lucide-react";
+import { useTheme } from "./ThemeProvider";
 
 // --- Formatting helpers ---
 
@@ -92,6 +93,16 @@ function riskScoreColor(score: number): string {
 }
 
 // --- Chart tooltips ---
+
+function useChartColors() {
+  const { theme } = useTheme();
+  return {
+    grid: theme === "dark" ? "#1e293b" : "#e2e8f0",
+    axis: theme === "dark" ? "#374151" : "#cbd5e1",
+    tick: theme === "dark" ? "#6b7280" : "#64748b",
+    tickLabel: theme === "dark" ? "#d1d5db" : "#374151",
+  };
+}
 
 function AdoptionTooltip({
   active,
@@ -208,6 +219,7 @@ export default function InitiativeView({ initiativeId }: InitiativeViewProps) {
     );
   }
 
+  const chart = useChartColors();
   const chartData = detail.monthlyMetrics.map((m) => ({
     ...m,
     monthLabel: formatMonth(m.month),
@@ -322,16 +334,16 @@ export default function InitiativeView({ initiativeId }: InitiativeViewProps) {
           </h3>
           <ResponsiveContainer width="100%" height={220}>
             <LineChart data={chartData}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
+              <CartesianGrid strokeDasharray="3 3" stroke={chart.grid} />
               <XAxis
                 dataKey="monthLabel"
-                tick={{ fill: "#6b7280", fontSize: 11 }}
-                axisLine={{ stroke: "#374151" }}
+                tick={{ fill: chart.tick, fontSize: 11 }}
+                axisLine={{ stroke: chart.axis }}
                 tickLine={false}
               />
               <YAxis
                 yAxisId="left"
-                tick={{ fill: "#6b7280", fontSize: 11 }}
+                tick={{ fill: chart.tick, fontSize: 11 }}
                 axisLine={false}
                 tickLine={false}
                 tickFormatter={(v: number) => `${(v * 100).toFixed(0)}%`}
@@ -340,7 +352,7 @@ export default function InitiativeView({ initiativeId }: InitiativeViewProps) {
               <YAxis
                 yAxisId="right"
                 orientation="right"
-                tick={{ fill: "#6b7280", fontSize: 11 }}
+                tick={{ fill: chart.tick, fontSize: 11 }}
                 axisLine={false}
                 tickLine={false}
                 domain={[1, 5]}
@@ -383,15 +395,15 @@ export default function InitiativeView({ initiativeId }: InitiativeViewProps) {
           </h3>
           <ResponsiveContainer width="100%" height={220}>
             <AreaChart data={chartData}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
+              <CartesianGrid strokeDasharray="3 3" stroke={chart.grid} />
               <XAxis
                 dataKey="monthLabel"
-                tick={{ fill: "#6b7280", fontSize: 11 }}
-                axisLine={{ stroke: "#374151" }}
+                tick={{ fill: chart.tick, fontSize: 11 }}
+                axisLine={{ stroke: chart.axis }}
                 tickLine={false}
               />
               <YAxis
-                tick={{ fill: "#6b7280", fontSize: 11 }}
+                tick={{ fill: chart.tick, fontSize: 11 }}
                 axisLine={false}
                 tickLine={false}
                 tickFormatter={(v: number) => formatDollars(v)}
