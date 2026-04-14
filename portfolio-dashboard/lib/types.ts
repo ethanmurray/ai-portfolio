@@ -37,6 +37,7 @@ export interface ReportResult {
   stdout: string;
   images: string[];
   error: string | null;
+  isOverloaded?: boolean;
 }
 
 export interface ActiveReport {

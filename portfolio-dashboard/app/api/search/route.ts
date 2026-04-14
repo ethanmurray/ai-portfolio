@@ -3,7 +3,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import questionsJson from "@/data/questions.json";
 import type { QuestionsData } from "@/lib/types";
 
-const anthropic = new Anthropic();
+const anthropic = new Anthropic({ maxRetries: 5 });
 const data = questionsJson as QuestionsData;
 
 // Build a compact numbered list of all questions for the prompt

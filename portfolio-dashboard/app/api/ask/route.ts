@@ -9,7 +9,7 @@ import {
   buildNarrativeSystemPrompt,
 } from "@/lib/prompts";
 
-const anthropic = new Anthropic();
+const anthropic = new Anthropic({ maxRetries: 5 });
 const MAX_RETRIES = 2;
 
 /** Extract executable Python from Claude's response, stripping any markdown
@@ -232,6 +232,22 @@ Write a brief executive narrative summarizing these findings.`;
     });
   } catch (err: unknown) {
     console.error("API error:", err);
+
+    // Detect Anthropic API overload (529)
+    const isOverloaded =
+      err instanceof Anthropic.APIError && err.status === 529;
+
+    if (isOverloaded) {
+      return NextResponse.json(
+        {
+          error:
+            "Claude is experiencing high demand right now. Please try again in a few moments.",
+          error_type: "overloaded",
+        },
+        { status: 529 }
+      );
+    }
+
     const message =
       err instanceof Error ? err.message : "Internal server error";
     return NextResponse.json({ error: message }, { status: 500 });

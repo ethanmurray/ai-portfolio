@@ -64,6 +64,26 @@ export default function Home() {
 
         if (!response.ok) {
           const err = await response.json();
+          if (err.error_type === "overloaded") {
+            setActiveReport((prev) =>
+              prev
+                ? {
+                    ...prev,
+                    isLoading: false,
+                    result: {
+                      narrative: "",
+                      python_code: "",
+                      explanation: "",
+                      stdout: "",
+                      images: [],
+                      error: null,
+                      isOverloaded: true,
+                    },
+                  }
+                : null
+            );
+            return;
+          }
           throw new Error(err.error || "Request failed");
         }
 
@@ -204,6 +224,28 @@ export default function Home() {
     runReport(report, searchQuery, { horizon: selectedHorizon });
   }, [searchQuery, selectedHorizon, runReport]);
 
+  // Handle retry (e.g. after overload error)
+  const handleRetry = useCallback(() => {
+    if (!activeReport) return;
+
+    // For pre-built questions, pull the original hints
+    if (activeReport.questionId) {
+      const q = getQuestionById(activeReport.questionId);
+      if (q) {
+        runReport({ ...activeReport, isLoading: true }, q.text, {
+          analysis_hints: q.analysis_hints,
+          decision_type: q.decision_type,
+          horizon: q.horizon,
+        });
+        return;
+      }
+    }
+
+    runReport({ ...activeReport, isLoading: true }, activeReport.questionText, {
+      horizon: activeReport.horizon,
+    });
+  }, [activeReport, runReport]);
+
   // Handle follow-up question
   const handleFollowUp = useCallback(
     (question: string) => {
@@ -325,6 +367,7 @@ export default function Home() {
                 onBack={handleBack}
                 onCategoryClick={handleCategoryFromReport}
                 onFollowUp={handleFollowUp}
+                onRetry={handleRetry}
                 onInitiativeClick={handleInitiativeClick}
               />
             </div>

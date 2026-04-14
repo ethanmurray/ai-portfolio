@@ -16,6 +16,7 @@ interface ReportViewProps {
   onBack: () => void;
   onCategoryClick: (categoryId: string) => void;
   onFollowUp: (question: string) => void;
+  onRetry: () => void;
   onInitiativeClick: (initiativeId: string) => void;
 }
 
@@ -25,6 +26,7 @@ export default function ReportView({
   onBack,
   onCategoryClick,
   onFollowUp,
+  onRetry,
   onInitiativeClick,
 }: ReportViewProps) {
   // Build breadcrumb segments
@@ -152,6 +154,48 @@ export default function ReportView({
         })()
       ) : report.isLoading ? (
         <LoadingState />
+      ) : report.result?.isOverloaded ? (
+        <div className="flex flex-col items-center justify-center py-16 gap-6">
+          <div className="w-14 h-14 rounded-full bg-amber-500/10 flex items-center justify-center">
+            <svg
+              className="w-7 h-7 text-amber-400"
+              fill="none"
+              viewBox="0 0 24 24"
+              strokeWidth={1.5}
+              stroke="currentColor"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M12 9v3.75m9-.75a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9 3.75h.008v.008H12v-.008Z"
+              />
+            </svg>
+          </div>
+          <div className="text-center max-w-md">
+            <h2 className="text-lg font-semibold text-gray-100 mb-2">
+              Claude is temporarily overloaded
+            </h2>
+            <p className="text-gray-400 text-sm leading-relaxed">
+              The AI service is experiencing high demand right now. This usually
+              resolves within a few minutes. Your question is fine — it just
+              needs to wait for capacity.
+            </p>
+          </div>
+          <div className="flex gap-3">
+            <button
+              onClick={onRetry}
+              className="px-5 py-2 bg-blue-600 hover:bg-blue-500 text-white text-sm font-medium rounded-lg transition-colors"
+            >
+              Try again
+            </button>
+            <button
+              onClick={onBack}
+              className="px-5 py-2 bg-slate-700 hover:bg-slate-600 text-gray-300 text-sm font-medium rounded-lg transition-colors"
+            >
+              Back to questions
+            </button>
+          </div>
+        </div>
       ) : report.result ? (
         <>
           <ReportContent result={report.result} />
