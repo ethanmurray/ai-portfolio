@@ -1,36 +1,64 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Cascade AI Portfolio Dashboard
 
-## Getting Started
+An executive decision-support tool that lets leadership ask natural-language questions about the AI initiative portfolio. Claude generates and executes Python analysis code on the fly, returning charts, tables, and executive narratives.
 
-First, run the development server:
+**Live:** https://portfolio-dashboard-theta-lovat.vercel.app/
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Architecture
+
+```
+Browser (Next.js React app)
+  |
+  |  POST /api/ask   { question, analysis_hints?, decision_type?, horizon? }
+  v
+Vercel Serverless Function (app/api/ask/route.ts)
+  |
+  |-- 1. Claude (Anthropic API) generates Python analysis code
+  |-- 2. E2B sandbox executes the Python code (pandas, matplotlib, etc.)
+  |-- 3. If execution fails, Claude fixes the code (up to 2 retries)
+  |-- 4. Claude writes an executive narrative from the results
+  |
+  v
+Response: { narrative, python_code, execution_results: { stdout, images }, error }
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Key services
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Service | What it does | Dashboard |
+|---------|-------------|-----------|
+| **Anthropic API** (Claude Sonnet) | Generates analysis code and executive narratives | https://console.anthropic.com/ |
+| **E2B** (Code Interpreter) | Cloud sandboxes for running Claude-generated Python safely | https://e2b.dev/dashboard |
+| **Vercel** | Hosts the Next.js app and serverless API routes | https://vercel.com/dashboard |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Search endpoint
 
-## Learn More
+`POST /api/search` uses Claude Haiku for semantic question matching against the pre-built question library.
 
-To learn more about Next.js, take a look at the following resources:
+## Environment variables
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Set these in [Vercel project settings](https://vercel.com/docs/environment-variables) (not in `.env` for production):
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Variable | Source |
+|----------|--------|
+| `ANTHROPIC_API_KEY` | https://console.anthropic.com/settings/keys |
+| `E2B_API_KEY` | https://e2b.dev/dashboard |
 
-## Deploy on Vercel
+The Anthropic and E2B SDKs read these automatically from `process.env`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Local development
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+cd portfolio-dashboard
+cp .env.example .env.local   # add your ANTHROPIC_API_KEY and E2B_API_KEY
+npm install
+npm run dev                  # http://localhost:3000
+```
+
+## Data
+
+Portfolio data lives in `data/portfolio.json` (50 initiatives). Pre-built questions and categories are in `data/questions.json`. Canned reports for the "Right Now" horizon are in `app/components/reports/`.
+
+## Error handling
+
+- **529 Overloaded:** The Anthropic SDK retries up to 5 times with exponential backoff. If all retries fail, the UI shows a friendly "Claude is temporarily overloaded" page with a retry button.
+- **Code execution failures:** Claude attempts to fix its own code up to 2 times before returning the error.
