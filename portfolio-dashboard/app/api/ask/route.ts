@@ -10,7 +10,20 @@ import {
 } from "@/lib/prompts";
 
 const anthropic = new Anthropic({ maxRetries: 5 });
+const MODEL = "claude-sonnet-5-6";
 const MAX_RETRIES = 2;
+
+/** Join the text blocks of a response. Thinking blocks can come first, so
+ *  blocks are picked by type, not by position. */
+function responseText(response: Anthropic.Message): string {
+  const text = response.content
+    .map((block) => (block.type === "text" ? block.text : ""))
+    .join("");
+  if (!text.trim()) {
+    throw new Error(`Claude returned no text (stop reason: ${response.stop_reason})`);
+  }
+  return text;
+}
 
 /** Extract executable Python from Claude's response, stripping any markdown
  *  fences or JSON wrapper that may have been included. */
@@ -107,16 +120,14 @@ export async function POST(request: NextRequest) {
 
     // 3. Call Claude to generate Python analysis code
     const codeGenResponse = await anthropic.messages.create({
-      model: "claude-sonnet-4-20250514",
+      model: MODEL,
       max_tokens: 16384,
+      output_config: { effort: "medium" },
       system: systemPrompt,
       messages: [{ role: "user", content: userPrompt }],
     });
 
-    const codeGenText =
-      codeGenResponse.content[0].type === "text"
-        ? codeGenResponse.content[0].text
-        : "";
+    const codeGenText = responseText(codeGenResponse);
 
     let pythonCode = extractPythonCode(codeGenText);
 
@@ -164,8 +175,9 @@ export async function POST(request: NextRequest) {
           );
 
           const fixResponse = await anthropic.messages.create({
-            model: "claude-sonnet-4-20250514",
+            model: MODEL,
             max_tokens: 16384,
+            output_config: { effort: "medium" },
             messages: [
               {
                 role: "user",
@@ -185,10 +197,7 @@ Do not use emoji or unicode symbols in print statements.`,
             ],
           });
 
-          const fixText =
-            fixResponse.content[0].type === "text"
-              ? fixResponse.content[0].text
-              : "";
+          const fixText = responseText(fixResponse);
           pythonCode = extractPythonCode(fixText);
         }
       }
@@ -211,16 +220,14 @@ ${error ? `Errors encountered: ${error}` : ""}
 Write a brief executive narrative summarizing these findings.`;
 
     const narrativeResponse = await anthropic.messages.create({
-      model: "claude-sonnet-4-20250514",
-      max_tokens: 1024,
+      model: MODEL,
+      max_tokens: 4096,
+      output_config: { effort: "low" },
       system: narrativeSystemPrompt,
       messages: [{ role: "user", content: narrativePrompt }],
     });
 
-    const narrative =
-      narrativeResponse.content[0].type === "text"
-        ? narrativeResponse.content[0].text
-        : "";
+    const narrative = responseText(narrativeResponse);
 
     // 6. Return results
     return NextResponse.json({
